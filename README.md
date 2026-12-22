@@ -20,7 +20,7 @@ of its day, and charted per exercise so that you can see your weights and reps g
 ## Screenshots
 
 <img src="docs/screenshots/01-HomePage.png" width="240" alt="Home Page">
-<img src="docs/screenshots/02-WorkoutPage.png" width="240" alt="Workout Page">
+<img src="docs/screenshots/02-WorkoutSheet.png" width="240" alt="Workout Sheet">
 <img src="docs/screenshots/03-CalendarPage.png" width="240" alt="Calendar Page">
 <img src="docs/screenshots/04-ProgressPage.png" width="240" alt="Progress Page">
 <img src="docs/screenshots/05-PlanPage.png" width="240" alt="Plan Page">

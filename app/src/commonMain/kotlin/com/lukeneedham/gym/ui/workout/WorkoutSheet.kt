@@ -28,9 +28,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -51,7 +49,6 @@ private val fullSwipeVelocity = 300f
  * The workout sheet: a tab at the bottom of every page that opens into a full page. Only the container (surface, handle, drag,
  * animation and insets): the tab is [WorkoutPeek] and what it opens to is [WorkoutSheetContent].
  */
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun WorkoutSheet(modifier: Modifier = Modifier) {
     val viewModel = koinViewModel<WorkoutSheetViewModel>()
@@ -59,7 +56,7 @@ fun WorkoutSheet(modifier: Modifier = Modifier) {
     val isExpanded by viewModel.isExpanded.collectAsStateWithLifecycle()
 
     // Back closes the sheet before anything under it: only while it is open
-    BackHandler(enabled = isExpanded) { viewModel.onExpandedChange(false) }
+    SheetBackHandler(enabled = isExpanded) { viewModel.onExpandedChange(false) }
 
     val progress by animateFloatAsState(targetValue = if (isExpanded) 1f else 0f, animationSpec = tween(durationMillis = 300))
     val sheetColors = AppTheme.current.colors.sheet

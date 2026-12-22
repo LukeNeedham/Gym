@@ -9,6 +9,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
+import com.lukeneedham.common.ui.navBackTransition
+import com.lukeneedham.common.ui.navForwardTransition
+import com.lukeneedham.common.ui.navPredictiveBackTransition
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
@@ -19,6 +22,12 @@ import kotlinx.serialization.modules.polymorphic
 private val backStackConfig = SavedStateConfiguration {
     serializersModule = SerializersModule {
         polymorphic(NavKey::class) {
+            subclass(Route.Home::class, Route.Home.serializer())
+            subclass(Route.Plan::class, Route.Plan.serializer())
+            subclass(Route.EditDay::class, Route.EditDay.serializer())
+            subclass(Route.Workout::class, Route.Workout.serializer())
+            subclass(Route.Calendar::class, Route.Calendar.serializer())
+            subclass(Route.Progress::class, Route.Progress.serializer())
             subclass(Route.Settings::class, Route.Settings.serializer())
             subclass(Route.Debug::class, Route.Debug.serializer())
             subclass(Route.Logs::class, Route.Logs.serializer())
@@ -30,7 +39,7 @@ private val backStackConfig = SavedStateConfiguration {
 /** Owns the back stack and the [NavDisplay]. Called only by [Root]. */
 @Composable
 fun AppNavigation() {
-    val backStack = rememberNavBackStack(backStackConfig, Route.Settings)
+    val backStack = rememberNavBackStack(backStackConfig, Route.Home)
 
     NavDisplay(
         backStack = backStack,
@@ -39,6 +48,10 @@ fun AppNavigation() {
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator(),
         ),
+        // The page transitions of the shared library: a slide, and the back gesture drives it
+        transitionSpec = navForwardTransition(),
+        popTransitionSpec = navBackTransition(),
+        predictivePopTransitionSpec = navPredictiveBackTransition(),
         entryProvider = { key -> routeEntryProvider(backStack, key) },
     )
 }

@@ -11,5 +11,5 @@ import com.lukeneedham.gym.ui.theme.AppTheme
 @Composable
 private fun SettingsPageScreenshot() {
     val state = SettingsUiState(isDebugEnabled = true)
-    AppTheme { SettingsPageContent(state = state, onOpenDebug = {}) }
+    AppTheme { SettingsPageContent(state = state, onBack = {}, onOpenDebug = {}) }
 }

@@ -1,0 +1,25 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj25QWb5GcBXEgG7BS2T",
+  "description": "The first version of the gym app.\n\n- **Plan**: add days (push day, pull day...) with a colour, and give each day exercises with sets, reps and an optional baseline weight.\n- **Instructions**: every exercise has a list of instructions (bench angle, form, cable height). They can be added, changed and deleted when setting up the exercise and during the workout itself.\n- **Workout**: pick a day and go through each exercise and set. The weight is pre-filled from the last time the exercise was done (or the baseline), and the next set starts from the weight you just used. The workout is saved to the database at the end, or when you finish early.\n- **History**: a calendar of completed workouts, colour coded by day, with the sets of the selected day.\n- **Progress**: line charts per exercise of the top weight and the total reps of each workout.\n\nPages use the page transitions of the shared library (a slide, with predictive back).\n\nData is stored with Room (Android). Unit tests cover the workout flow.",
+  "testing": [
+    "Open Plan, type \"Push day\" and tap Add day: the day opens for editing with a colour already chosen",
+    "On the day, add the exercise \"Bench press\" with 3 sets, 8 reps and a baseline weight of 60, then add \"Push ups\" with 3 sets, 15 reps and no weight",
+    "While adding Bench press, add the instructions \"Bench at 30 degrees\" and \"Elbows tucked\", then save: they show when you tap Edit on the exercise",
+    "Change the colour of the day and go back: the day card on the home screen has the new colour",
+    "Add a second day, \"Pull day\", with at least one exercise",
+    "On the home screen tap Push day: the first exercise is Bench press, set 1 of 3, with 8 reps and a weight of 60 filled in, and its instructions are shown",
+    "Edit one instruction and add a new one during the workout, then save the set",
+    "Change the weight to 65 and save the set: set 2 starts with a weight of 65",
+    "Save all the sets: the next exercise starts, and after the last set the workout complete screen shows the number of sets saved",
+    "Start Push day again: Bench press starts with a weight of 65, and the instructions you changed during the workout are there",
+    "Start a workout, save one set, then tap Finish workout now: the workout is saved with that one set",
+    "Open History: today is marked and has the colour of the day, tapping it lists the exercises with the weight and reps of every set",
+    "In History, go to the previous and next month with the buttons",
+    "Delete the workout from History: the day on the calendar loses its colour",
+    "Open Progress after a few workouts: pick an exercise and switch between Top weight and Total reps; the chart shows one point for each workout",
+    "Open Settings and use the back button to return home",
+    "Open Plan, then a day: the page slides in from the right; go back and it slides out to the right",
+    "Swipe back from the screen edge slowly: the page follows the finger (predictive back) and the page below is revealed"
+  ]
+}

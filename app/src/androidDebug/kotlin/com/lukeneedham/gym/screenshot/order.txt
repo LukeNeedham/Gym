@@ -1,1 +1,7 @@
+HomePage
+WorkoutPage
+CalendarPage
+ProgressPage
+PlanPage
+EditDayPage
 SettingsPage

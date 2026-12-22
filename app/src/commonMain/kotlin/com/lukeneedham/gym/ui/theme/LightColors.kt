@@ -15,4 +15,15 @@ internal val LightColors = AppThemeValues.Colors(
         failed = Color(0xFFB3261E),
         warning = Color(0xFF8D6E00),
     ),
+    day = AppThemeValues.Colors.Day(
+        red = Color(0xFFEF5350),
+        orange = Color(0xFFFB8C00),
+        yellow = Color(0xFFFDD835),
+        green = Color(0xFF66BB6A),
+        teal = Color(0xFF26A69A),
+        blue = Color(0xFF42A5F5),
+        purple = Color(0xFFAB47BC),
+        pink = Color(0xFFEC407A),
+        text = Color(0xFF111111),
+    ),
 )

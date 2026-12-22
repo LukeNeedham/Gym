@@ -1,22 +1,12 @@
 package com.lukeneedham.gym.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.lukeneedham.common.ui.DebugButton
 import com.lukeneedham.gym.generated.resources.Res
 import com.lukeneedham.gym.generated.resources.settings_title
+import com.lukeneedham.gym.ui.components.PageContainer
+import com.lukeneedham.gym.ui.components.PageHeader
 import com.lukeneedham.gym.ui.theme.AppTheme
-import com.lukeneedham.common.ui.DebugButton
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -24,28 +14,11 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 @Composable
 internal fun SettingsPageContent(
     state: SettingsUiState,
+    onBack: () -> Unit,
     onOpenDebug: () -> Unit,
 ) {
-    val theme = AppTheme.current
-    val colors = theme.colors
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background)
-            .safeDrawingPadding()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        BasicText(
-            text = stringResource(Res.string.settings_title),
-            style = TextStyle(
-                color = colors.text,
-                fontFamily = theme.typefaces.body,
-                fontSize = 24.sp,
-                lineHeight = 32.sp,
-                fontWeight = FontWeight.SemiBold,
-            ),
-        )
+    PageContainer {
+        PageHeader(title = stringResource(Res.string.settings_title), onBack = onBack)
         // Draws nothing unless debugging is on, so it stays in the layout for release builds
         if (state.isDebugEnabled) DebugButton(onClick = onOpenDebug)
     }
@@ -56,6 +29,6 @@ internal fun SettingsPageContent(
 @Composable
 private fun Preview() {
     AppTheme {
-        SettingsPageContent(state = SettingsUiState(isDebugEnabled = true), onOpenDebug = {})
+        SettingsPageContent(state = SettingsUiState(isDebugEnabled = true), onBack = {}, onOpenDebug = {})
     }
 }

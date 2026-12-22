@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.sp
 import com.lukeneedham.gym.generated.resources.Res
 import com.lukeneedham.gym.generated.resources.delete
 import com.lukeneedham.gym.generated.resources.instructions_add
+import com.lukeneedham.gym.generated.resources.instructions_done
 import com.lukeneedham.gym.generated.resources.instructions_empty
 import com.lukeneedham.gym.generated.resources.instructions_item_label
 import com.lukeneedham.gym.generated.resources.instructions_new_label
@@ -34,11 +35,33 @@ fun InstructionsEditor(
     onNewInstructionChange: (String) -> Unit,
     onAddInstruction: () -> Unit,
     modifier: Modifier = Modifier,
+    /** When set, a check icon next to the title closes the editor: used where the editor opens from the written instructions. */
+    onDone: (() -> Unit)? = null,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        AppText(text = stringResource(Res.string.instructions_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AppText(
+                text = stringResource(Res.string.instructions_title),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f),
+            )
+            if (onDone != null) {
+                AppIconButton(
+                    icon = AppIcons.check,
+                    contentDescription = stringResource(Res.string.instructions_done),
+                    onClick = onDone,
+                    tint = AppTheme.current.colors.accent.text,
+                    background = AppTheme.current.colors.accent.background,
+                )
+            }
+        }
         if (instructions.isEmpty()) {
-            AppText(text = stringResource(Res.string.instructions_empty), fontSize = 14.sp)
+            AppText(
+                text = stringResource(Res.string.instructions_empty),
+                fontSize = 14.sp,
+                color = AppTheme.current.colors.text.secondary,
+            )
         }
         instructions.forEachIndexed { index, instruction ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
@@ -48,10 +71,11 @@ fun InstructionsEditor(
                     label = stringResource(Res.string.instructions_item_label, index + 1),
                     modifier = Modifier.weight(1f),
                 )
-                AppButton(
-                    text = stringResource(Res.string.delete),
+                AppIconButton(
+                    icon = AppIcons.delete,
+                    contentDescription = stringResource(Res.string.delete),
                     onClick = { onInstructionDelete(index) },
-                    style = AppButtonStyle.Danger,
+                    tint = AppTheme.current.colors.status.failed,
                 )
             }
         }
@@ -62,10 +86,12 @@ fun InstructionsEditor(
                 label = stringResource(Res.string.instructions_new_label),
                 modifier = Modifier.weight(1f),
             )
-            AppButton(
-                text = stringResource(Res.string.instructions_add),
+            AppIconButton(
+                icon = AppIcons.add,
+                contentDescription = stringResource(Res.string.instructions_add),
                 onClick = onAddInstruction,
-                enabled = newInstruction.isNotBlank(),
+                tint = if (newInstruction.isNotBlank()) AppTheme.current.colors.accent.text else AppTheme.current.colors.text.secondary,
+                background = if (newInstruction.isNotBlank()) AppTheme.current.colors.accent.background else AppTheme.current.colors.card,
             )
         }
     }
@@ -82,6 +108,7 @@ private fun Preview() {
             onInstructionDelete = {},
             onNewInstructionChange = {},
             onAddInstruction = {},
+            onDone = {},
         )
     }
 }

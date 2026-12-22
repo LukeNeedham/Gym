@@ -1,15 +1,20 @@
 package com.lukeneedham.gym.ui.workout
 
 import com.lukeneedham.gym.domain.DayColor
+import com.lukeneedham.gym.ui.components.DaySummary
 import com.lukeneedham.gym.ui.format.parseDecimal
 
-sealed interface WorkoutUiState {
+/** What the workout sheet shows: the day to pick when no workout is in progress, otherwise the set that is being done. */
+sealed interface WorkoutSheetUiState {
 
-    /** The day is being read, or the finished workout is being saved. */
-    data object Loading : WorkoutUiState
+    /** The workout in progress is being read, or the finished workout is being saved. */
+    data object Loading : WorkoutSheetUiState
 
-    /** The day has no exercises, so there is nothing to do. */
-    data class Empty(val dayName: String) : WorkoutUiState
+    /** No workout is in progress: the days of the plan to start one from. */
+    data class Idle(val days: List<DaySummary>) : WorkoutSheetUiState
+
+    /** The day that was picked has no exercises, so there is nothing to do. */
+    data class Empty(val dayName: String) : WorkoutSheetUiState
 
     /** One set of one exercise is waiting to be filled in and saved. */
     data class Active(
@@ -32,9 +37,13 @@ sealed interface WorkoutUiState {
         val setsDone: Int,
         /** The instructions of the exercise: they can be changed at any time during the workout. */
         val instructions: List<String> = emptyList(),
+        /** True while the instructions are being edited: otherwise they are only read. */
+        val isEditingInstructions: Boolean = false,
         /** What was typed in the field for a new instruction. */
         val newInstruction: String = "",
-    ) : WorkoutUiState {
+        /** True while the person is asked to confirm that the workout is thrown away. */
+        val isConfirmingDiscard: Boolean = false,
+    ) : WorkoutSheetUiState {
         /** Reps are needed. The weight may stay empty, but not hold something that is not a number. */
         val canSaveSet: Boolean
             get() = (repsInput.trim().toIntOrNull() ?: 0) > 0 &&
@@ -42,5 +51,5 @@ sealed interface WorkoutUiState {
     }
 
     /** The workout was saved. */
-    data class Finished(val dayName: String, val setsSaved: Int) : WorkoutUiState
+    data class Finished(val dayName: String, val setsSaved: Int) : WorkoutSheetUiState
 }

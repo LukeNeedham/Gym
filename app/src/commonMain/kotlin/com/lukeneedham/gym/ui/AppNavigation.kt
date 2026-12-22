@@ -25,7 +25,6 @@ private val backStackConfig = SavedStateConfiguration {
             subclass(Route.Home::class, Route.Home.serializer())
             subclass(Route.Plan::class, Route.Plan.serializer())
             subclass(Route.EditDay::class, Route.EditDay.serializer())
-            subclass(Route.Workout::class, Route.Workout.serializer())
             subclass(Route.Calendar::class, Route.Calendar.serializer())
             subclass(Route.Progress::class, Route.Progress.serializer())
             subclass(Route.Settings::class, Route.Settings.serializer())

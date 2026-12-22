@@ -3,16 +3,25 @@ package com.lukeneedham.gym.ui.theme
 import androidx.compose.ui.graphics.Color
 
 internal val LightColors = AppThemeValues.Colors(
-    background = Color(0xFFFFFFFF),
-    card = Color(0xFFEEEEF3),
-    border = Color(0xFF8A8A94),
-    text = Color(0xFF1B1B1F),
+    background = Color(0xFFFBF8FF),
+    card = Color(0xFFEFEDF6),
+    border = Color(0xFFC7C5D0),
+    text = AppThemeValues.Colors.Text(
+        primary = Color(0xFF1B1B21),
+        secondary = Color(0xFF5E5E68),
+    ),
     accent = AppThemeValues.Colors.Accent(
-        background = Color(0xFF3F51B5),
+        background = Color(0xFF4355B9),
         text = Color(0xFFFFFFFF),
+        container = Color(0xFFDEE0FF),
+        containerText = Color(0xFF00105C),
+    ),
+    sheet = AppThemeValues.Colors.Sheet(
+        background = Color(0xFFE9E7F2),
+        handle = Color(0xFF777680),
     ),
     status = AppThemeValues.Colors.Status(
-        failed = Color(0xFFB3261E),
+        failed = Color(0xFFBA1A1A),
         warning = Color(0xFF8D6E00),
     ),
     day = AppThemeValues.Colors.Day(

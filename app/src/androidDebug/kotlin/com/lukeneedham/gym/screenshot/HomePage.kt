@@ -20,6 +20,6 @@ private fun HomePageScreenshot() {
         ),
     )
     AppTheme {
-        HomePageContent(state, onStartWorkout = {}, onOpenHistory = {}, onOpenProgress = {}, onOpenPlan = {}, onOpenSettings = {})
+        HomePageContent(state, onOpenHistory = {}, onOpenProgress = {}, onOpenPlan = {}, onOpenSettings = {})
     }
 }

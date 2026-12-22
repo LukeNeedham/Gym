@@ -8,7 +8,7 @@ import com.lukeneedham.gym.ui.editday.EditDayViewModel
 import com.lukeneedham.gym.ui.home.HomeViewModel
 import com.lukeneedham.gym.ui.plan.PlanViewModel
 import com.lukeneedham.gym.ui.progress.ProgressViewModel
-import com.lukeneedham.gym.ui.workout.WorkoutViewModel
+import com.lukeneedham.gym.ui.workout.WorkoutSheetViewModel
 import com.lukeneedham.common.DebugKit
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -25,9 +25,9 @@ object KoinModules {
         viewModelOf(::PlanViewModel)
         viewModelOf(::CalendarViewModel)
         viewModelOf(::ProgressViewModel)
+        viewModelOf(::WorkoutSheetViewModel)
         // The pages of one day get the id of the day as a parameter: `koinViewModel(parameters = { parametersOf(dayId) })`
         viewModel { params -> EditDayViewModel(dayId = params.get<Long>(), repository = get()) }
-        viewModel { params -> WorkoutViewModel(dayId = params.get<Long>(), repository = get(), dateProvider = get()) }
     }
 
     val modules: List<Module> = listOf(app)

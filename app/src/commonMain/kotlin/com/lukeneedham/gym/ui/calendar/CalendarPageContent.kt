@@ -116,10 +116,10 @@ private fun MonthGrid(state: CalendarUiState, onDayClick: (Int) -> Unit) {
 private fun DayCell(day: CalendarDay, onClick: () -> Unit, modifier: Modifier) {
     val colors = AppTheme.current.colors
     val background = day.color?.toColor(colors.day)
-    val textColor = if (background != null) colors.day.text else colors.text
+    val textColor = if (background != null) colors.day.text else colors.text.primary
     // A width of 0 would draw a hairline, so the ring is always there and is invisible when it should not show
     val ringColor = when {
-        day.isSelected -> colors.text
+        day.isSelected -> colors.text.primary
         day.isToday -> colors.border
         else -> Color.Transparent
     }

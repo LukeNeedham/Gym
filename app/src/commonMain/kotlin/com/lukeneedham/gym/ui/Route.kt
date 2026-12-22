@@ -16,9 +16,6 @@ sealed interface Route : NavKey {
     @Serializable
     data class EditDay(val dayId: Long) : Route
 
-    @Serializable
-    data class Workout(val dayId: Long) : Route
-
     /** The calendar of the workouts that were done. */
     @Serializable
     data object Calendar : Route

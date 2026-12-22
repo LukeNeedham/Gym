@@ -85,7 +85,7 @@ private fun Chip(text: String, isSelected: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppText(text = text, fontSize = 15.sp, color = if (isSelected) colors.accent.text else colors.text)
+        AppText(text = text, fontSize = 15.sp, color = if (isSelected) colors.accent.text else colors.text.primary)
     }
 }
 

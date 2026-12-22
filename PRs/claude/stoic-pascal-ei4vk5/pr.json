@@ -1,0 +1,19 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj26agK5crrdnJMXGAjs",
+  "description": "A workout sheet at the bottom of the app, auto-saved progress, readable instructions and a modern Material look.\n\n- **Workout sheet**: a tab is always at the bottom of every page. With no workout it says \"Tap to start a workout\"; opening it shows the days (push day, pull day...) and picking one starts the workout. While a workout is in progress the tab shows the exercise and set, and opening it gives the full-page workout. Tap the tab, swipe it up or down, or press back to open and close it, so you can go anywhere in the app during a workout. The workout is no longer a page: `Route.Workout` is gone, and the days on Home now only give an overview.\n- **Auto-save**: the workout in progress is saved to the database after every set (and when skipping an exercise), and picked up again where it was left after the app is closed. It is **not** marked as completed until it is finished; it can also be discarded after a confirmation. The database goes to version 2 with a migration, so the history is kept.\n- **Instructions**: the workout now only shows the instructions as written text. The edit icon opens the editor (change, delete and add steps) in its own component, `InstructionsEditor`, and the check icon closes it. The reading view is `InstructionsView`.\n- **Material look**: tonal Material 3 colours, pill buttons, rounded cards, icon buttons with a back arrow in the top bar and Material icons drawn as vectors (no icon library), a Home page with navigation tiles and the settings icon.\n\nThe workout ViewModel is now `WorkoutSheetViewModel`, and the unit tests cover the auto-save, restoring a workout and discarding.",
+  "testing": [
+    "Open the app with no workout started: a tab at the bottom of the Home page reads \"Tap to start a workout\"",
+    "Tap the tab: it opens to a full page asking which day you are doing, with your days listed",
+    "Pick Push day: the first exercise is shown with set 1, the reps and the weight filled in, and the instructions are shown as plain written lines with an edit icon",
+    "Tap the edit icon of the instructions: the editor opens where you can change a step, delete a step with its bin icon and add a new one; tap the check icon and only the written instructions are shown again",
+    "Save a set, then close the sheet with the arrow-down on the tab (or swipe down or press back): the tab at the bottom now shows the exercise and the set",
+    "With the workout in progress open Plan and then History: the tab stays at the bottom of every page and nothing is cut off behind it",
+    "Tap the tab on another page: the workout opens again at the same set, with the reps and weight you had",
+    "Save a set and then close the app completely and open it again: the tab shows the workout in progress at the next set, with the weight of the last set, and History shows no new workout yet",
+    "Tap Discard workout, then Cancel: the workout goes on; tap Discard workout and Discard: the tab goes back to \"Tap to start a workout\" and nothing is saved in History",
+    "Do all the sets of a workout: Workout complete is shown, tapping Done closes the sheet and the workout is in History",
+    "Start a workout, save one set and tap Finish workout now: the workout is saved with that one set",
+    "Look through Home, Plan, a day, History, Progress and Settings: buttons are rounded, the top bars have a back arrow icon, and Home has icon tiles and a settings icon at the top right"
+  ]
+}

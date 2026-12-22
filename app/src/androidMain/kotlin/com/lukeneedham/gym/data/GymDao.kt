@@ -83,4 +83,13 @@ abstract class GymDao {
         deleteSetsOfWorkout(workoutId)
         deleteWorkoutRow(workoutId)
     }
+
+    @Query("SELECT * FROM active_workout WHERE id = ${ActiveWorkoutEntity.singleId}")
+    abstract suspend fun getActiveWorkout(): ActiveWorkoutEntity?
+
+    @Upsert
+    abstract suspend fun upsertActiveWorkout(workout: ActiveWorkoutEntity)
+
+    @Query("DELETE FROM active_workout")
+    abstract suspend fun deleteActiveWorkout()
 }

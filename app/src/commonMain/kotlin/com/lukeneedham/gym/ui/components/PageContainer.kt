@@ -23,7 +23,7 @@ fun PageContainer(content: @Composable ColumnScope.() -> Unit) {
             .background(AppTheme.current.colors.background)
             .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         content = content,
     )

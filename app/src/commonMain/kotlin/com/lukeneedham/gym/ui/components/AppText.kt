@@ -17,7 +17,7 @@ fun AppText(
     fontSize: TextUnit,
     modifier: Modifier = Modifier,
     fontWeight: FontWeight = FontWeight.Normal,
-    color: Color = AppTheme.current.colors.text,
+    color: Color = AppTheme.current.colors.text.primary,
     textAlign: TextAlign? = null,
 ) {
     BasicText(

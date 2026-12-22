@@ -13,14 +13,14 @@ Gym is a personal workout tracker. You build a plan out of days (push day, pull 
 the sets, the reps and, if you like, a starting weight. Each exercise can also hold instructions, such as the angle of the bench,
 the form to keep or the height of the cable, which you can write down and change at any time, also in the middle of a workout.
 
-At the gym you pick the day and the app walks you through it, one set after the other. The weight is filled in from the last
+At the gym you tap the workout tab at the bottom of the app, pick the day and the app walks you through it, one set after the other. The workout stays in that tab while you look around the rest of the app, and it is saved after every set, so you never lose your progress. The weight is filled in from the last
 time you did the exercise, so you only change it when it changes. The finished workout is saved, shown on a calendar in the colour
 of its day, and charted per exercise so that you can see your weights and reps going up.
 
 ## Screenshots
 
 <img src="docs/screenshots/01-HomePage.png" width="240" alt="Home Page">
-<img src="docs/screenshots/02-WorkoutPage.png" width="240" alt="Workout Page">
+<img src="docs/screenshots/02-WorkoutSheet.png" width="240" alt="Workout Sheet">
 <img src="docs/screenshots/03-CalendarPage.png" width="240" alt="Calendar Page">
 <img src="docs/screenshots/04-ProgressPage.png" width="240" alt="Progress Page">
 <img src="docs/screenshots/05-PlanPage.png" width="240" alt="Plan Page">

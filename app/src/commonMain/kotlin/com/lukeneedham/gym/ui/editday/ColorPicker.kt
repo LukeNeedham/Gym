@@ -33,7 +33,7 @@ internal fun ColorPicker(selected: DayColor, onSelected: (DayColor) -> Unit) {
         DayColor.entries.chunked(4).forEach { rowColors ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 rowColors.forEach { color ->
-                    val ring = if (color == selected) colors.text else colors.border
+                    val ring = if (color == selected) colors.text.primary else colors.border
                     Box(
                         modifier = Modifier
                             .size(48.dp)

@@ -26,18 +26,38 @@ data class AppThemeValues(
         val card: Color,
         /** Outlines of cards and buttons, and dividers. */
         val border: Color,
-        /** The text on the [background] and on a [card]. A second text colour would make this a group, `text.primary` and `text.secondary`. */
-        val text: Color,
+        val text: Text,
         val accent: Accent,
+        val sheet: Sheet,
         val status: Status,
         val day: Day,
     ) {
+        /** The text on the [background] and on a [card]. */
+        @Immutable
+        data class Text(
+            val primary: Color,
+            /** Hints, labels and everything that should not compete with the [primary] text. */
+            val secondary: Color,
+        )
+
         @Immutable
         data class Accent(
             /** The brand colour: selected things and the main button. */
             val background: Color,
             /** Text and icons on the [Accent.background]. */
             val text: Color,
+            /** The quiet version of the brand colour: tonal buttons and the selected chips. */
+            val container: Color,
+            /** Text and icons on the [Accent.container]. */
+            val containerText: Color,
+        )
+
+        /** The workout sheet that sits at the bottom of every page. */
+        @Immutable
+        data class Sheet(
+            val background: Color,
+            /** The small bar at the top of the sheet that shows it can be dragged. */
+            val handle: Color,
         )
 
         /** The colours a day of the plan can have in the calendar, and the text on top of them. */

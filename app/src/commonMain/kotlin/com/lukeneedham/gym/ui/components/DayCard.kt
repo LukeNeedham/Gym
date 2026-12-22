@@ -1,7 +1,6 @@
 package com.lukeneedham.gym.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,7 +33,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 @Composable
 fun DayCard(day: DaySummary, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = AppTheme.current.colors
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(20.dp)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -42,7 +41,6 @@ fun DayCard(day: DaySummary, onClick: () -> Unit, modifier: Modifier = Modifier)
             .heightIn(min = 48.dp)
             .clip(shape)
             .background(colors.card)
-            .border(1.dp, colors.border, shape)
             .clickable(role = Role.Button, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -57,7 +55,11 @@ fun DayCard(day: DaySummary, onClick: () -> Unit, modifier: Modifier = Modifier)
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             AppText(text = day.name, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-            AppText(text = stringResource(Res.string.day_exercise_count, day.exerciseCount), fontSize = 14.sp)
+            AppText(
+                text = stringResource(Res.string.day_exercise_count, day.exerciseCount),
+                fontSize = 14.sp,
+                color = colors.text.secondary,
+            )
         }
     }
 }

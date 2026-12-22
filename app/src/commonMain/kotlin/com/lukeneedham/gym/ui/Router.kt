@@ -11,7 +11,6 @@ import com.lukeneedham.gym.ui.editday.EditDayPage
 import com.lukeneedham.gym.ui.home.HomePage
 import com.lukeneedham.gym.ui.plan.PlanPage
 import com.lukeneedham.gym.ui.progress.ProgressPage
-import com.lukeneedham.gym.ui.workout.WorkoutPage
 
 /** Calls the page of [route], with the navigation as lambdas. The only place that calls a page. */
 @Composable
@@ -22,7 +21,6 @@ fun Router(backStack: NavBackStack<NavKey>, route: Route) {
 
     when (route) { // exhaustive: no `else`
         Route.Home -> HomePage(
-            onStartWorkout = { dayId -> navigateTo(Route.Workout(dayId)) },
             onOpenHistory = { navigateTo(Route.Calendar) },
             onOpenProgress = { navigateTo(Route.Progress) },
             onOpenPlan = { navigateTo(Route.Plan) },
@@ -32,8 +30,6 @@ fun Router(backStack: NavBackStack<NavKey>, route: Route) {
         Route.Plan -> PlanPage(onBack = ::onBack, onOpenDay = { dayId -> navigateTo(Route.EditDay(dayId)) })
 
         is Route.EditDay -> EditDayPage(dayId = route.dayId, onBack = ::onBack)
-
-        is Route.Workout -> WorkoutPage(dayId = route.dayId, onBack = ::onBack)
 
         Route.Calendar -> CalendarPage(onBack = ::onBack)
 

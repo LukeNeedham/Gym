@@ -33,7 +33,7 @@ fun AppButton(
     enabled: Boolean = true,
 ) {
     val colors = AppTheme.current.colors
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(percent = 50)
     val background: Color
     val content: Color
     val outline: Color
@@ -44,9 +44,9 @@ fun AppButton(
             outline = colors.accent.background
         }
         AppButtonStyle.Secondary -> {
-            background = colors.card
-            content = colors.text
-            outline = colors.border
+            background = colors.accent.container
+            content = colors.accent.containerText
+            outline = colors.accent.container
         }
         AppButtonStyle.Danger -> {
             background = Color.Transparent
@@ -62,10 +62,10 @@ fun AppButton(
             .background(background)
             .border(1.dp, outline, shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = 24.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        AppText(text = text, fontSize = 16.sp, fontWeight = FontWeight.Medium, color = content, textAlign = TextAlign.Center)
+        AppText(text = text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = content, textAlign = TextAlign.Center)
     }
 }
 

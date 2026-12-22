@@ -33,15 +33,15 @@ fun AppTextField(
 ) {
     val theme = AppTheme.current
     val colors = theme.colors
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(16.dp)
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        AppText(text = label, fontSize = 13.sp)
+        AppText(text = label, fontSize = 12.sp, color = colors.text.secondary, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium)
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            textStyle = TextStyle(color = colors.text, fontFamily = theme.typefaces.body, fontSize = 18.sp),
-            cursorBrush = SolidColor(colors.text),
+            textStyle = TextStyle(color = colors.text.primary, fontFamily = theme.typefaces.body, fontSize = 18.sp),
+            cursorBrush = SolidColor(colors.text.primary),
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             modifier = Modifier
                 .fillMaxWidth()

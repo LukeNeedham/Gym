@@ -1,0 +1,376 @@
+package com.lukeneedham.gym.ui.workout
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.lukeneedham.gym.domain.DayColor
+import com.lukeneedham.gym.generated.resources.Res
+import com.lukeneedham.gym.generated.resources.cancel
+import com.lukeneedham.gym.generated.resources.workout_discard
+import com.lukeneedham.gym.generated.resources.workout_discard_confirm
+import com.lukeneedham.gym.generated.resources.workout_discard_text
+import com.lukeneedham.gym.generated.resources.workout_discard_title
+import com.lukeneedham.gym.generated.resources.workout_done_button
+import com.lukeneedham.gym.generated.resources.workout_done_summary
+import com.lukeneedham.gym.generated.resources.workout_done_title
+import com.lukeneedham.gym.generated.resources.workout_empty
+import com.lukeneedham.gym.generated.resources.workout_exercise_progress
+import com.lukeneedham.gym.generated.resources.workout_finish_early
+import com.lukeneedham.gym.generated.resources.workout_last_exercise
+import com.lukeneedham.gym.generated.resources.workout_pick_another_day
+import com.lukeneedham.gym.generated.resources.workout_pick_empty
+import com.lukeneedham.gym.generated.resources.workout_pick_title
+import com.lukeneedham.gym.generated.resources.workout_reps_label
+import com.lukeneedham.gym.generated.resources.workout_save_set
+import com.lukeneedham.gym.generated.resources.workout_set_progress
+import com.lukeneedham.gym.generated.resources.workout_skip_exercise
+import com.lukeneedham.gym.generated.resources.workout_target
+import com.lukeneedham.gym.generated.resources.workout_up_next
+import com.lukeneedham.gym.generated.resources.workout_weight_label
+import com.lukeneedham.gym.ui.components.AppButton
+import com.lukeneedham.gym.ui.components.AppButtonStyle
+import com.lukeneedham.gym.ui.components.AppText
+import com.lukeneedham.gym.ui.components.AppTextField
+import com.lukeneedham.gym.ui.components.DayCard
+import com.lukeneedham.gym.ui.components.DaySummary
+import com.lukeneedham.gym.ui.components.InstructionsEditor
+import com.lukeneedham.gym.ui.components.InstructionsView
+import com.lukeneedham.gym.ui.theme.AppTheme
+import com.lukeneedham.gym.ui.theme.toColor
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
+/**
+ * What the workout sheet shows when it is open. Stateless and unaware of the sheet around it. `internal`: the screenshots use it too.
+ * The instructions are read here, and only edited in their own [InstructionsEditor], which opens from the edit icon.
+ */
+@Composable
+internal fun WorkoutSheetContent(
+    state: WorkoutSheetUiState,
+    onStartDay: (dayId: Long) -> Unit,
+    onPickAnotherDay: () -> Unit,
+    onFinishedDone: () -> Unit,
+    onRepsChange: (String) -> Unit,
+    onWeightChange: (String) -> Unit,
+    onEditInstructions: () -> Unit,
+    onDoneEditingInstructions: () -> Unit,
+    onInstructionChange: (index: Int, text: String) -> Unit,
+    onInstructionDelete: (index: Int) -> Unit,
+    onNewInstructionChange: (String) -> Unit,
+    onAddInstruction: () -> Unit,
+    onSaveSet: () -> Unit,
+    onSkipExercise: () -> Unit,
+    onFinishEarly: () -> Unit,
+    onDiscard: () -> Unit,
+    onDiscardCancel: () -> Unit,
+    onDiscardConfirm: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        when (state) {
+            WorkoutSheetUiState.Loading -> Unit
+
+            is WorkoutSheetUiState.Idle -> PickDay(days = state.days, onStartDay = onStartDay)
+
+            is WorkoutSheetUiState.Empty -> {
+                AppText(text = state.dayName, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                AppText(
+                    text = stringResource(Res.string.workout_empty),
+                    fontSize = 16.sp,
+                    color = AppTheme.current.colors.text.secondary,
+                )
+                AppButton(
+                    text = stringResource(Res.string.workout_pick_another_day),
+                    onClick = onPickAnotherDay,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            is WorkoutSheetUiState.Active -> ActiveWorkout(
+                state = state,
+                onRepsChange = onRepsChange,
+                onWeightChange = onWeightChange,
+                onEditInstructions = onEditInstructions,
+                onDoneEditingInstructions = onDoneEditingInstructions,
+                onInstructionChange = onInstructionChange,
+                onInstructionDelete = onInstructionDelete,
+                onNewInstructionChange = onNewInstructionChange,
+                onAddInstruction = onAddInstruction,
+                onSaveSet = onSaveSet,
+                onSkipExercise = onSkipExercise,
+                onFinishEarly = onFinishEarly,
+                onDiscard = onDiscard,
+                onDiscardCancel = onDiscardCancel,
+                onDiscardConfirm = onDiscardConfirm,
+            )
+
+            is WorkoutSheetUiState.Finished -> {
+                AppText(text = stringResource(Res.string.workout_done_title), fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                AppText(text = state.dayName, fontSize = 18.sp)
+                AppText(
+                    text = stringResource(Res.string.workout_done_summary, state.setsSaved),
+                    fontSize = 16.sp,
+                    color = AppTheme.current.colors.text.secondary,
+                )
+                AppButton(
+                    text = stringResource(Res.string.workout_done_button),
+                    onClick = onFinishedDone,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
+/** No workout is in progress: the days to start one from. */
+@Composable
+private fun PickDay(days: List<DaySummary>, onStartDay: (dayId: Long) -> Unit) {
+    AppText(text = stringResource(Res.string.workout_pick_title), fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+    if (days.isEmpty()) {
+        AppText(
+            text = stringResource(Res.string.workout_pick_empty),
+            fontSize = 16.sp,
+            color = AppTheme.current.colors.text.secondary,
+        )
+    }
+    days.forEach { day -> DayCard(day = day, onClick = { onStartDay(day.id) }) }
+}
+
+@Composable
+private fun ActiveWorkout(
+    state: WorkoutSheetUiState.Active,
+    onRepsChange: (String) -> Unit,
+    onWeightChange: (String) -> Unit,
+    onEditInstructions: () -> Unit,
+    onDoneEditingInstructions: () -> Unit,
+    onInstructionChange: (index: Int, text: String) -> Unit,
+    onInstructionDelete: (index: Int) -> Unit,
+    onNewInstructionChange: (String) -> Unit,
+    onAddInstruction: () -> Unit,
+    onSaveSet: () -> Unit,
+    onSkipExercise: () -> Unit,
+    onFinishEarly: () -> Unit,
+    onDiscard: () -> Unit,
+    onDiscardCancel: () -> Unit,
+    onDiscardConfirm: () -> Unit,
+) {
+    val colors = AppTheme.current.colors
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(12.dp).background(state.color.toColor(colors.day), CircleShape))
+        AppText(
+            text = state.dayName + " · " + stringResource(Res.string.workout_exercise_progress, state.exerciseNumber, state.exerciseCount),
+            fontSize = 14.sp,
+            color = colors.text.secondary,
+        )
+    }
+    AppText(text = state.exerciseName, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+
+    // The set that is being done, in its own card
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.card, RoundedCornerShape(24.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        AppText(
+            text = stringResource(Res.string.workout_set_progress, state.setNumber, state.setCount),
+            fontSize = 22.sp,
+            fontWeight = FontWeight.SemiBold,
+        )
+        AppText(
+            text = stringResource(Res.string.workout_target, state.targetReps),
+            fontSize = 14.sp,
+            color = colors.text.secondary,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppTextField(
+                value = state.repsInput,
+                onValueChange = onRepsChange,
+                label = stringResource(Res.string.workout_reps_label),
+                modifier = Modifier.weight(1f),
+                keyboardType = KeyboardType.Number,
+            )
+            AppTextField(
+                value = state.weightInput,
+                onValueChange = onWeightChange,
+                label = stringResource(Res.string.workout_weight_label),
+                modifier = Modifier.weight(1f),
+                keyboardType = KeyboardType.Decimal,
+            )
+        }
+        AppButton(
+            text = stringResource(Res.string.workout_save_set),
+            onClick = onSaveSet,
+            enabled = state.canSaveSet,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    // By default the instructions are only read: the editor is its own component, and opens from the edit icon
+    if (state.isEditingInstructions) {
+        InstructionsEditor(
+            instructions = state.instructions,
+            newInstruction = state.newInstruction,
+            onInstructionChange = onInstructionChange,
+            onInstructionDelete = onInstructionDelete,
+            onNewInstructionChange = onNewInstructionChange,
+            onAddInstruction = onAddInstruction,
+            onDone = onDoneEditingInstructions,
+        )
+    } else {
+        InstructionsView(instructions = state.instructions, onEdit = onEditInstructions)
+    }
+
+    AppText(
+        text = state.nextExerciseName?.let { stringResource(Res.string.workout_up_next, it) }
+            ?: stringResource(Res.string.workout_last_exercise),
+        fontSize = 14.sp,
+        color = colors.text.secondary,
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        AppButton(
+            text = stringResource(Res.string.workout_skip_exercise),
+            onClick = onSkipExercise,
+            modifier = Modifier.fillMaxWidth(),
+            style = AppButtonStyle.Secondary,
+        )
+        // Only once something was done: finishing a workout with nothing in it would save nothing
+        if (state.setsDone > 0) {
+            AppButton(
+                text = stringResource(Res.string.workout_finish_early),
+                onClick = onFinishEarly,
+                modifier = Modifier.fillMaxWidth(),
+                style = AppButtonStyle.Secondary,
+            )
+        }
+        if (state.isConfirmingDiscard) {
+            DiscardConfirmation(onCancel = onDiscardCancel, onConfirm = onDiscardConfirm)
+        } else {
+            AppButton(
+                text = stringResource(Res.string.workout_discard),
+                onClick = onDiscard,
+                modifier = Modifier.fillMaxWidth(),
+                style = AppButtonStyle.Danger,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DiscardConfirmation(onCancel: () -> Unit, onConfirm: () -> Unit) {
+    val colors = AppTheme.current.colors
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.card, RoundedCornerShape(24.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        AppText(text = stringResource(Res.string.workout_discard_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        AppText(text = stringResource(Res.string.workout_discard_text), fontSize = 14.sp, color = colors.text.secondary)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AppButton(
+                text = stringResource(Res.string.cancel),
+                onClick = onCancel,
+                modifier = Modifier.weight(1f),
+                style = AppButtonStyle.Secondary,
+            )
+            AppButton(
+                text = stringResource(Res.string.workout_discard_confirm),
+                onClick = onConfirm,
+                modifier = Modifier.weight(1f),
+                style = AppButtonStyle.Danger,
+            )
+        }
+    }
+}
+
+private val previewActive = WorkoutSheetUiState.Active(
+    dayName = "Push day",
+    color = DayColor.Red,
+    exerciseName = "Bench press",
+    exerciseNumber = 1,
+    exerciseCount = 4,
+    setNumber = 2,
+    setCount = 3,
+    targetReps = 8,
+    nextExerciseName = "Overhead press",
+    repsInput = "8",
+    weightInput = "62.5",
+    setsDone = 1,
+    instructions = listOf("Bench at 30 degrees", "Elbows tucked"),
+)
+
+@Composable
+private fun PreviewContent(state: WorkoutSheetUiState) {
+    AppTheme {
+        Box(Modifier.background(AppTheme.current.colors.sheet.background)) {
+            WorkoutSheetContent(
+                state = state,
+                onStartDay = {},
+                onPickAnotherDay = {},
+                onFinishedDone = {},
+                onRepsChange = {},
+                onWeightChange = {},
+                onEditInstructions = {},
+                onDoneEditingInstructions = {},
+                onInstructionChange = { _, _ -> },
+                onInstructionDelete = {},
+                onNewInstructionChange = {},
+                onAddInstruction = {},
+                onSaveSet = {},
+                onSkipExercise = {},
+                onFinishEarly = {},
+                onDiscard = {},
+                onDiscardCancel = {},
+                onDiscardConfirm = {},
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun Preview() {
+    PreviewContent(previewActive)
+}
+
+@Preview
+@Composable
+private fun PreviewEditingInstructions() {
+    PreviewContent(previewActive.copy(isEditingInstructions = true))
+}
+
+@Preview
+@Composable
+private fun PreviewIdle() {
+    PreviewContent(
+        WorkoutSheetUiState.Idle(
+            days = listOf(
+                DaySummary(id = 1, name = "Push day", color = DayColor.Red, exerciseCount = 5),
+                DaySummary(id = 2, name = "Pull day", color = DayColor.Blue, exerciseCount = 4),
+            ),
+        ),
+    )
+}
+
+@Preview
+@Composable
+private fun PreviewFinished() {
+    PreviewContent(WorkoutSheetUiState.Finished(dayName = "Push day", setsSaved = 12))
+}

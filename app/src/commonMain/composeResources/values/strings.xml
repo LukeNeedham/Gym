@@ -12,12 +12,15 @@
     <string name="instructions_empty">Nothing noted yet: the angle of the bench, how to hold the bar, the height of the cable.</string>
     <string name="instructions_item_label">Instruction %1$d</string>
     <string name="instructions_new_label">New instruction</string>
-    <string name="instructions_add">Add</string>
+    <string name="instructions_add">Add instruction</string>
+    <string name="instructions_edit">Edit instructions</string>
+    <string name="instructions_done">Done editing</string>
 
     <string name="settings_title">Settings</string>
 
     <string name="home_title">Gym</string>
-    <string name="home_start_title">Start a workout</string>
+    <string name="home_start_hint">Ready to train? Tap the bar at the bottom to start a workout, and you can leave it any time without losing a set.</string>
+    <string name="home_days_title">Your days</string>
     <string name="home_no_days">No days yet. Add a push day, a pull day or any other day in Plan first.</string>
     <string name="home_history">History</string>
     <string name="home_progress">Progress</string>
@@ -71,6 +74,19 @@
     <string name="workout_done_title">Workout complete</string>
     <string name="workout_done_summary">%1$d sets saved</string>
     <string name="workout_done_button">Done</string>
+    <string name="workout_discard">Discard workout</string>
+    <string name="workout_discard_title">Discard this workout?</string>
+    <string name="workout_discard_text">The sets you did so far will not be saved.</string>
+    <string name="workout_discard_confirm">Discard</string>
+    <string name="workout_pick_another_day">Pick another day</string>
+    <string name="workout_peek_start_title">Tap to start a workout</string>
+    <string name="workout_peek_start_subtitle">Which day are you doing today?</string>
+    <string name="workout_peek_active_subtitle">%1$s · set %2$d of %3$d</string>
+    <string name="workout_peek_finished_subtitle">%1$d sets saved</string>
+    <string name="workout_expand">Open the workout</string>
+    <string name="workout_collapse">Close the workout</string>
+    <string name="workout_pick_title">What day are you doing?</string>
+    <string name="workout_pick_empty">No days yet. Add a push day, a pull day or any other day in Plan first.</string>
 
     <string name="calendar_title">History</string>
     <string name="calendar_previous_month">Previous</string>

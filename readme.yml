@@ -1,9 +1,14 @@
 # The data of README.md: CI renders it in the standard layout (docs/readme.md in LukeNeedham/ci-workflows). Written by hand, only what is
-# specific to the app; never edit README.md. The text below is a placeholder: replace it, and keep it accurate.
+# specific to the app; never edit README.md.
 
 name: "Gym"
-tagline: "TODO: one line saying what the app does."
+tagline: "A workout tracker that tells you which sets to do today, and remembers the weights for you."
 
 description: |
-  TODO: what the app is and who it is for, with a few highlights of what it can be used for. A paragraph or two,
-  and no feature list.
+  Gym is a personal workout tracker. You build a plan out of days (push day, pull day, legs) and give each day its exercises with
+  the sets, the reps and, if you like, a starting weight. Each exercise can also hold instructions, such as the angle of the bench,
+  the form to keep or the height of the cable, which you can write down and change at any time, also in the middle of a workout.
+
+  At the gym you pick the day and the app walks you through it, one set after the other. The weight is filled in from the last
+  time you did the exercise, so you only change it when it changes. The finished workout is saved, shown on a calendar in the colour
+  of its day, and charted per exercise so that you can see your weights and reps going up.

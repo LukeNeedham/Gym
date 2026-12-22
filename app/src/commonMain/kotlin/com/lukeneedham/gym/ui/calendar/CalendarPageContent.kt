@@ -1,0 +1,238 @@
+package com.lukeneedham.gym.ui.calendar
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.lukeneedham.gym.domain.CompletedSet
+import com.lukeneedham.gym.domain.CompletedWorkout
+import com.lukeneedham.gym.domain.DayColor
+import com.lukeneedham.gym.generated.resources.Res
+import com.lukeneedham.gym.generated.resources.calendar_delete_workout
+import com.lukeneedham.gym.generated.resources.calendar_next_month
+import com.lukeneedham.gym.generated.resources.calendar_no_workouts
+import com.lukeneedham.gym.generated.resources.calendar_previous_month
+import com.lukeneedham.gym.generated.resources.calendar_selected_date
+import com.lukeneedham.gym.generated.resources.calendar_title
+import com.lukeneedham.gym.generated.resources.month_names
+import com.lukeneedham.gym.generated.resources.set_line
+import com.lukeneedham.gym.generated.resources.set_line_weight
+import com.lukeneedham.gym.generated.resources.weekday_letters
+import com.lukeneedham.gym.ui.components.AppButton
+import com.lukeneedham.gym.ui.components.AppButtonStyle
+import com.lukeneedham.gym.ui.components.AppText
+import com.lukeneedham.gym.ui.components.PageContainer
+import com.lukeneedham.gym.ui.components.PageHeader
+import com.lukeneedham.gym.ui.format.formatWeight
+import com.lukeneedham.gym.ui.theme.AppTheme
+import com.lukeneedham.gym.ui.theme.toColor
+import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.stringArrayResource
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
+
+/** All of the page's UI. `internal`: the screenshots of the app use it too. */
+@Composable
+internal fun CalendarPageContent(
+    state: CalendarUiState,
+    onBack: () -> Unit,
+    onPreviousMonth: () -> Unit,
+    onNextMonth: () -> Unit,
+    onDayClick: (dayOfMonth: Int) -> Unit,
+    onDeleteWorkout: (workoutId: Long) -> Unit,
+) {
+    val monthNames = stringArrayResource(Res.array.month_names)
+    PageContainer {
+        PageHeader(title = stringResource(Res.string.calendar_title), onBack = onBack)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AppButton(
+                text = stringResource(Res.string.calendar_previous_month),
+                onClick = onPreviousMonth,
+                style = AppButtonStyle.Secondary,
+            )
+            AppText(
+                text = "${monthNames[state.monthIndex]} ${state.year}",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f),
+            )
+            AppButton(
+                text = stringResource(Res.string.calendar_next_month),
+                onClick = onNextMonth,
+                style = AppButtonStyle.Secondary,
+            )
+        }
+        MonthGrid(state = state, onDayClick = onDayClick)
+        SelectedDay(state = state, monthNames = monthNames, onDeleteWorkout = onDeleteWorkout)
+    }
+}
+
+@Composable
+private fun MonthGrid(state: CalendarUiState, onDayClick: (Int) -> Unit) {
+    val weekdayLetters = stringArrayResource(Res.array.weekday_letters)
+    // Empty cells before the 1st and after the last day, so that every row has seven cells
+    val cells: List<CalendarDay?> = List(state.leadingBlanks) { null } + state.days
+    val rows = cells.chunked(7)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row {
+            weekdayLetters.forEach { letter ->
+                AppText(text = letter, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
+            }
+        }
+        rows.forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (index in 0 until 7) {
+                    val day = row.getOrNull(index)
+                    if (day == null) {
+                        Box(Modifier.weight(1f).aspectRatio(1f))
+                    } else {
+                        DayCell(day = day, onClick = { onDayClick(day.dayOfMonth) }, modifier = Modifier.weight(1f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DayCell(day: CalendarDay, onClick: () -> Unit, modifier: Modifier) {
+    val colors = AppTheme.current.colors
+    val background = day.color?.toColor(colors.day)
+    val textColor = if (background != null) colors.day.text else colors.text
+    // A width of 0 would draw a hairline, so the ring is always there and is invisible when it should not show
+    val ringColor = when {
+        day.isSelected -> colors.text
+        day.isToday -> colors.border
+        else -> Color.Transparent
+    }
+    val ringWidth = if (day.isSelected) 3.dp else 1.dp
+    Box(
+        modifier = modifier
+            .aspectRatio(1f)
+            .background(background ?: colors.card, CircleShape)
+            .border(ringWidth, ringColor, CircleShape)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        AppText(
+            text = day.dayOfMonth.toString(),
+            fontSize = 14.sp,
+            fontWeight = if (day.isToday) FontWeight.Bold else FontWeight.Normal,
+            color = textColor,
+        )
+    }
+}
+
+@Composable
+private fun SelectedDay(state: CalendarUiState, monthNames: List<String>, onDeleteWorkout: (Long) -> Unit) {
+    val date = state.selectedDate
+    AppText(
+        text = stringResource(
+            Res.string.calendar_selected_date,
+            date.dayOfMonth,
+            monthNames[date.month.ordinal],
+            date.year,
+        ),
+        fontSize = 18.sp,
+        fontWeight = FontWeight.SemiBold,
+    )
+    if (state.selectedWorkouts.isEmpty()) {
+        AppText(text = stringResource(Res.string.calendar_no_workouts), fontSize = 16.sp)
+    }
+    state.selectedWorkouts.forEach { workout ->
+        WorkoutDetails(workout = workout, onDelete = { onDeleteWorkout(workout.id) })
+    }
+}
+
+@Composable
+private fun WorkoutDetails(workout: CompletedWorkout, onDelete: () -> Unit) {
+    val colors = AppTheme.current.colors
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.card, shape)
+            .border(1.dp, workout.color.toColor(colors.day), shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        AppText(text = workout.dayName, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        // The sets of each exercise together, in the order the exercises were done
+        workout.sets.groupBy { it.exerciseName }.forEach { (exerciseName, sets) ->
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                AppText(text = exerciseName, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                sets.forEach { set -> AppText(text = setLine(set), fontSize = 14.sp) }
+            }
+        }
+        AppButton(
+            text = stringResource(Res.string.calendar_delete_workout),
+            onClick = onDelete,
+            modifier = Modifier.fillMaxWidth(),
+            style = AppButtonStyle.Danger,
+        )
+    }
+}
+
+@Composable
+private fun setLine(set: CompletedSet): String =
+    if (set.weight == null) {
+        stringResource(Res.string.set_line, set.setNumber, set.reps)
+    } else {
+        stringResource(Res.string.set_line_weight, set.setNumber, set.reps, formatWeight(set.weight))
+    }
+
+@Preview
+@Composable
+private fun Preview() {
+    val state = CalendarUiState(
+        year = 2026,
+        monthIndex = 11,
+        leadingBlanks = 1,
+        days = (1..31).map { day ->
+            CalendarDay(
+                dayOfMonth = day,
+                color = when (day) {
+                    2, 9, 16 -> DayColor.Red
+                    4, 11, 18 -> DayColor.Blue
+                    else -> null
+                },
+                isToday = day == 22,
+                isSelected = day == 16,
+            )
+        },
+        selectedDate = LocalDate(2026, 12, 16),
+        selectedWorkouts = listOf(
+            CompletedWorkout(
+                id = 1,
+                dayName = "Push day",
+                color = DayColor.Red,
+                date = LocalDate(2026, 12, 16),
+                sets = listOf(
+                    CompletedSet("Bench press", 1, 8, 60.0),
+                    CompletedSet("Bench press", 2, 8, 60.0),
+                ),
+            ),
+        ),
+    )
+    AppTheme {
+        CalendarPageContent(state, onBack = {}, onPreviousMonth = {}, onNextMonth = {}, onDayClick = {}, onDeleteWorkout = {})
+    }
+}

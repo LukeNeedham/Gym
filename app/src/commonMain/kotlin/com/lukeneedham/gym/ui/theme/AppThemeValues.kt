@@ -30,12 +30,28 @@ data class AppThemeValues(
         val text: Color,
         val accent: Accent,
         val status: Status,
+        val day: Day,
     ) {
         @Immutable
         data class Accent(
             /** The brand colour: selected things and the main button. */
             val background: Color,
             /** Text and icons on the [Accent.background]. */
+            val text: Color,
+        )
+
+        /** The colours a day of the plan can have in the calendar, and the text on top of them. */
+        @Immutable
+        data class Day(
+            val red: Color,
+            val orange: Color,
+            val yellow: Color,
+            val green: Color,
+            val teal: Color,
+            val blue: Color,
+            val purple: Color,
+            val pink: Color,
+            /** Text on any of the day colours. */
             val text: Color,
         )
 

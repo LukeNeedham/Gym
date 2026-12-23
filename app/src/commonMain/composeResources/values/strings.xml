@@ -81,8 +81,13 @@
     <string name="workout_pick_another_day">Pick another day</string>
     <string name="workout_peek_start_title">Tap to start a workout</string>
     <string name="workout_peek_start_subtitle">Which day are you doing today?</string>
-    <string name="workout_peek_active_subtitle">%1$s · set %2$d of %3$d</string>
     <string name="workout_peek_finished_subtitle">%1$d sets saved</string>
+    <string name="workout_show_exercises">Show the exercises of the day</string>
+    <string name="workout_hide_exercises">Hide the exercises of the day</string>
+    <string name="workout_exercises_title">Exercises</string>
+    <string name="workout_exercise_status_done">Done</string>
+    <string name="workout_exercise_status_current">In progress</string>
+    <string name="workout_exercise_status_not_started">Not started</string>
     <string name="workout_expand">Open the workout</string>
     <string name="workout_collapse">Close the workout</string>
     <string name="workout_pick_title">What day are you doing?</string>

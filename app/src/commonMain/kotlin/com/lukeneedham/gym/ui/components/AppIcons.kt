@@ -29,6 +29,12 @@ object AppIcons {
 
     val playArrow = icon("M8,5v14l11,-7z")
 
+    val menu = icon("M3,18h18v-2H3v2zM3,13h18v-2H3v2zM3,6v2h18V6H3z")
+
+    val notStarted = icon(
+        "M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.42,0 -8,-3.58 -8,-8s3.58,-8 8,-8 8,3.58 8,8 -3.58,8 -8,8z",
+    )
+
     val history = icon(
         "M19,4h-1V2h-2v2H8V2H6v2H5C3.89,4 3.01,4.9 3.01,6L3,20c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2V6C21,4.9 20.1,4 19,4zM19,20H5V10h14V20z",
     )

@@ -32,7 +32,7 @@ private fun WorkoutSheetScreenshot() {
     )
     AppTheme {
         Column(Modifier.background(AppTheme.current.colors.sheet.background)) {
-            WorkoutPeek(state = state, isExpanded = true)
+            WorkoutPeek(state = state, isExpanded = true, onMenuClick = {})
             WorkoutSheetContent(
                 state = state,
                 onStartDay = {},
@@ -53,6 +53,7 @@ private fun WorkoutSheetScreenshot() {
                 onDiscardCancel = {},
                 onDiscardConfirm = {},
                 onSetDotsAnimated = {},
+                onExerciseClick = {},
             )
         }
     }

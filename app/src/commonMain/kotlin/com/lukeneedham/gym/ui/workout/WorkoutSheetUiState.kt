@@ -28,7 +28,7 @@ sealed interface WorkoutSheetUiState {
         val setNumber: Int,
         val setCount: Int,
         val targetReps: Int,
-        /** The name of the exercise after this one, or null when this is the last. */
+        /** The name of the first exercise that is not done yet, apart from this one, or null when there is none. */
         val nextExerciseName: String?,
         /** What is in the fields: filled in from the plan and the last workout, and changed by typing. */
         val repsInput: String,
@@ -45,6 +45,10 @@ sealed interface WorkoutSheetUiState {
         val isConfirmingDiscard: Boolean = false,
         /** True from the last set of the exercise being saved until the next exercise slides in: all its dots show as done. */
         val isCompleting: Boolean = false,
+        /** Every exercise of the day, in the order of the plan, with where it stands. */
+        val exercises: List<ExerciseListItem> = emptyList(),
+        /** True while the sheet shows the list of the exercises of the day, to jump to one, in place of the exercise. */
+        val isShowingExercises: Boolean = false,
     ) : WorkoutSheetUiState {
         /** Reps are needed. The weight may stay empty, but not hold something that is not a number. */
         val canSaveSet: Boolean

@@ -1,10 +1,12 @@
 {
   "type": "llm",
   "session": "https://claude.ai/code/session_011Hqj26wAr2n9uGQfoL7Fy6",
-  "description": "Replaces the \"Set x of y\" text of a workout in progress with a page-indicator style row of dots, one per set. Finished sets are small filled dots, sets to come are small outlines and the current set is a bigger outline. The dots never move: only their fill and size animate when the current set changes. The old text stays as the accessibility description.",
+  "description": "Replaces the \"Set x of y\" text of a workout in progress with a page-indicator style row of dots, one per set, centered on the page. Finished sets are small filled dots, sets to come are small outlines and the current set is a bigger outline. The dots never move: only their fill and size animate when the current set changes. When the last set of an exercise is saved, its dot finishes animating first; then the exercise name and the dots slide out to the left and the next exercise slides in from the right. The old text stays as the accessibility description.",
   "testing": [
     "Start a workout and check the set card shows one outlined dot per set, with the first one bigger than the others.",
     "Save a set and check the first dot fills and shrinks while the second grows, and the dots stay in place.",
-    "Save the last set of an exercise and check the next exercise starts with the first dot big and the rest small outlines."
+    "Check the dots are centered horizontally on the page.",
+    "Save the last set of an exercise and check its dot fills and shrinks first, and only then the exercise name and the dots slide out to the left while the next exercise slides in from the right, starting with the first dot big and the rest small outlines.",
+    "Skip an exercise and check the next one slides in from the right in the same way."
   ]
 }

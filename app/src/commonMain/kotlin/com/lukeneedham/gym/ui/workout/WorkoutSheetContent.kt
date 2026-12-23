@@ -176,7 +176,13 @@ private fun ActiveWorkout(
             color = colors.text.secondary,
         )
     }
-    AppText(text = state.exerciseName, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+    ExerciseHeader(
+        exerciseName = state.exerciseName,
+        exerciseNumber = state.exerciseNumber,
+        setNumber = if (state.isCompleting) state.setCount + 1 else state.setNumber,
+        setCount = state.setCount,
+        color = state.color.toColor(colors.day),
+    )
 
     // The set that is being done, in its own card
     Column(
@@ -186,7 +192,6 @@ private fun ActiveWorkout(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SetDots(setNumber = state.setNumber, setCount = state.setCount, color = state.color.toColor(colors.day))
         AppText(
             text = stringResource(Res.string.workout_target, state.targetReps),
             fontSize = 14.sp,

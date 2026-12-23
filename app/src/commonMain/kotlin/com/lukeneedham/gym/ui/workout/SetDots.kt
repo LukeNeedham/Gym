@@ -2,11 +2,13 @@ package com.lukeneedham.gym.ui.workout
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -26,6 +28,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 private val slotSize = 20.dp
 private val smallDotSize = 10.dp
 private val dotBorder = 2.dp
+private const val dotAnimationMillis = 300
 
 /**
  * The progress through the sets of an exercise, like a page indicator: one dot per set. A finished set is a small filled dot, a set
@@ -36,8 +39,8 @@ private val dotBorder = 2.dp
 internal fun SetDots(setNumber: Int, setCount: Int, color: Color, modifier: Modifier = Modifier) {
     val description = stringResource(Res.string.workout_set_progress, setNumber, setCount)
     Row(
-        modifier = modifier.semantics { contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = modifier.fillMaxWidth().semantics { contentDescription = description },
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         repeat(setCount) { index ->
@@ -49,8 +52,8 @@ internal fun SetDots(setNumber: Int, setCount: Int, color: Color, modifier: Modi
 
 @Composable
 private fun SetDot(isDone: Boolean, isCurrent: Boolean, color: Color) {
-    val size = animateDpAsState(if (isCurrent) slotSize else smallDotSize).value
-    val fill = animateColorAsState(if (isDone) color else Color.Transparent).value
+    val size = animateDpAsState(if (isCurrent) slotSize else smallDotSize, animationSpec = tween(dotAnimationMillis)).value
+    val fill = animateColorAsState(if (isDone) color else Color.Transparent, animationSpec = tween(dotAnimationMillis)).value
     // The slot is as big as the biggest dot, so no dot ever moves
     Box(modifier = Modifier.size(slotSize), contentAlignment = Alignment.Center) {
         Box(

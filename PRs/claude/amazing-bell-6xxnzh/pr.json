@@ -1,0 +1,9 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj27bNW4eo17EHBTipKF",
+  "description": "Gives the app its own launcher icon: a white dumbbell on a dark navy background, replacing the template's placeholder white diamond.",
+  "testing": [
+    "Look at the app's icon on the home screen or in the app drawer: it is a white dumbbell on a dark navy background, not a diamond on blue",
+    "If your launcher supports themed icons, turn them on: the icon shows the dumbbell shape in the theme colour"
+  ]
+}

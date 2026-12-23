@@ -1,0 +1,8 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj24e1RVPEeihvexnjDy",
+  "description": "Adds a wishlist item, `wishlist/workout-exercise-list.md`: show the day name and \"Exercise X of Y\" in the workout sheet header, replace the play circle with a menu icon that opens a list of the day's exercises (done, current, not started) where a tap jumps to an exercise, and make \"up next\" the first exercise not yet completed. No app code changes.",
+  "testing": [
+    "Open the app and check it starts and works as before."
+  ]
+}

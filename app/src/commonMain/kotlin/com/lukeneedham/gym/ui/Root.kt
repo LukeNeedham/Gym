@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.lukeneedham.common.ui.ProvideDebugSettings
+import com.lukeneedham.common.ui.DebugRoot
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.toDebugTheme
 import com.lukeneedham.gym.ui.workout.WorkoutSheet
@@ -20,7 +20,7 @@ import com.lukeneedham.gym.ui.workout.workoutSheetPeekHeight
 @Composable
 fun Root() {
     AppTheme {
-        ProvideDebugSettings(theme = AppTheme.current.toDebugTheme()) {
+        DebugRoot(theme = AppTheme.current.toDebugTheme()) {
             // The tab of the workout sheet is always at the bottom: the pages end above it, and need no navigation bar padding of their own
             val tabSpace = PaddingValues(bottom = workoutSheetPeekHeight + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding())
             Box(Modifier.fillMaxSize()) {

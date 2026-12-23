@@ -27,7 +27,7 @@ fun WorkoutsSection(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        AppText(text = stringResource(Res.string.home_days_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        AppText(text = stringResource(Res.string.home_days_title), fontSize = 27.sp, fontWeight = FontWeight.SemiBold)
         workouts.forEach { workout ->
             DayCard(day = workout, onClick = { onOpenWorkout(workout.id) })
         }

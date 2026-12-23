@@ -1,7 +1,7 @@
 {
   "type": "llm",
   "session": "https://claude.ai/code/session_011Hqj26aKybf3ruHQKiXZDj",
-  "description": "Home page:\n\n- The \"Ready to train?\" box is gone.\n- 70dp between sections, and 100dp below the last one.\n- The history's Previous and Next buttons are chevrons in a white circle.\n- The \"Exercise\" label in Progress is gone.\n- The history calendar goes from the month of the first recorded workout to the current month.\n- A day's workout shows a row per exercise, with a card for each set (reps and weight).\n\nEditing a workout:\n\n- The colours wrap in a flow row.\n- Each exercise has pencil and bin icon buttons instead of Edit and Delete.\n\nWorkout in progress:\n\n- The reps and weight boxes are 4em wide, with the free space split evenly after \"reps\" and after \"kg\".\n- The exercise name is always as high as the longest name in the workout, and shorter names are centred in it.\n- Empty instructions read \"None\".",
+  "description": "Home page:\n\n- The \"Ready to train?\" box is gone.\n- 70dp between sections, and 100dp below the last one.\n- The history's Previous and Next buttons are chevrons in a white circle.\n- The \"Your workouts\", \"Progress\" and \"History\" titles are 50% bigger.\n- The \"Exercise\" label in Progress is gone.\n- The history calendar goes from the month of the first recorded workout to the current month.\n- A day's workout shows a row per exercise, with a card for each set (reps and weight).\n\nEditing a workout:\n\n- The colours wrap in a flow row.\n- Each exercise has pencil and bin icon buttons instead of Edit and Delete.\n\nWorkout in progress:\n\n- The reps and weight boxes are 4em wide, with the free space split evenly after \"reps\" and after \"kg\".\n- The exercise name is always as high as the longest name in the workout, and shorter names are centred in it.\n- Empty instructions read \"None\".",
   "testing": [
     "Open the home page and check that there is no \"Ready to train?\" box.",
     "Check that there is a large gap between workouts, progress and history, and below the history.",
@@ -17,6 +17,7 @@
     "Go back through the history: the previous chevron fades on the month of your first recorded workout.",
     "Tap a day with a workout: each exercise is a row with one card per set, showing reps and weight.",
     "Check that a set of an exercise without a weight shows only its reps.",
-    "In the progress section, check that there is no \"Exercise\" label above the exercise chips."
+    "In the progress section, check that there is no \"Exercise\" label above the exercise chips.",
+    "On the home page, check that the \"Your workouts\", \"Progress\" and \"History\" titles are clearly bigger than the text under them."
   ]
 }

@@ -64,7 +64,7 @@ fun CalendarSection(
 ) {
     val monthNames = stringArrayResource(Res.array.month_names)
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        AppText(text = stringResource(Res.string.calendar_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        AppText(text = stringResource(Res.string.calendar_title), fontSize = 27.sp, fontWeight = FontWeight.SemiBold)
         Row(verticalAlignment = Alignment.CenterVertically) {
             AppIconButton(
                 icon = AppIcons.chevronLeft,

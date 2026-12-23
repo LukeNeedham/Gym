@@ -39,7 +39,7 @@ fun ProgressSection(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        AppText(text = stringResource(Res.string.progress_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        AppText(text = stringResource(Res.string.progress_title), fontSize = 27.sp, fontWeight = FontWeight.SemiBold)
         if (state.exercises.isEmpty()) {
             AppText(text = stringResource(Res.string.progress_empty), fontSize = 16.sp)
         } else {

@@ -13,7 +13,6 @@ import com.lukeneedham.gym.ui.components.DaySummary
 import com.lukeneedham.gym.ui.components.toSummary
 import com.lukeneedham.gym.ui.format.formatWeight
 import com.lukeneedham.gym.ui.format.parseDecimal
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -215,11 +214,14 @@ class WorkoutSheetViewModel(
             progress = current.copy(sets = current.sets + set)
             // The last dot finishes its animation before the next exercise slides in
             _uiState.value = state.copy(setsDone = state.setsDone + 1, isCompleting = true)
-            viewModelScope.launch {
-                delay(lastDotAnimationMillis)
-                nextExercise()
-            }
         }
+    }
+
+    /** The last dot of the exercise has finished its animation (the page waits for it, as the speed of animations is its setting): on to the next. */
+    fun onSetDotsAnimated() {
+        val state = _uiState.value as? WorkoutSheetUiState.Active ?: return
+        if (!state.isCompleting) return
+        nextExercise()
     }
 
     fun onSkipExercise() {
@@ -260,14 +262,8 @@ class WorkoutSheetViewModel(
             return
         }
         persist()
-        // The page stays as it is while the next exercise is read, so that it can slide out; nothing is saved meanwhile
-        updateActive { it.copy(isCompleting = true) }
+        // The page stays as it is while the next exercise is read, so that it can slide out
         viewModelScope.launch { showExercise() }
-    }
-
-    private companion object {
-        /** How long the last dot of an exercise takes to fill, with a little time to see it. */
-        const val lastDotAnimationMillis = 450L
     }
 
     private fun finish() {

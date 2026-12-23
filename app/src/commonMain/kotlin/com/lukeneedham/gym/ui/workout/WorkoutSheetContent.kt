@@ -11,12 +11,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lukeneedham.common.debug.scale
+import com.lukeneedham.common.ui.LocalAnimationSpeed
 import com.lukeneedham.gym.domain.DayColor
 import com.lukeneedham.gym.generated.resources.Res
 import com.lukeneedham.gym.generated.resources.cancel
@@ -50,8 +53,12 @@ import com.lukeneedham.gym.ui.components.InstructionsEditor
 import com.lukeneedham.gym.ui.components.InstructionsView
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.toColor
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+
+/** A short rest after the last dot has filled, to see it. */
+private const val dotsPauseMillis = 150L
 
 /**
  * What the workout sheet shows when it is open. Stateless and unaware of the sheet around it. `internal`: the screenshots use it too.
@@ -77,6 +84,7 @@ internal fun WorkoutSheetContent(
     onDiscard: () -> Unit,
     onDiscardCancel: () -> Unit,
     onDiscardConfirm: () -> Unit,
+    onSetDotsAnimated: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -115,6 +123,7 @@ internal fun WorkoutSheetContent(
                 onDiscard = onDiscard,
                 onDiscardCancel = onDiscardCancel,
                 onDiscardConfirm = onDiscardConfirm,
+                onSetDotsAnimated = onSetDotsAnimated,
             )
 
             is WorkoutSheetUiState.Finished -> {
@@ -166,8 +175,17 @@ private fun ActiveWorkout(
     onDiscard: () -> Unit,
     onDiscardCancel: () -> Unit,
     onDiscardConfirm: () -> Unit,
+    onSetDotsAnimated: () -> Unit,
 ) {
     val colors = AppTheme.current.colors
+    // The last dot of an exercise gets the time to finish before the next exercise slides in (the speed setting scales the time)
+    val dotsDuration = LocalAnimationSpeed.current.scale(dotAnimationMillis)
+    LaunchedEffect(state.isCompleting) {
+        if (state.isCompleting) {
+            delay(dotsDuration + dotsPauseMillis)
+            onSetDotsAnimated()
+        }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(12.dp).background(state.color.toColor(colors.day), CircleShape))
         AppText(
@@ -339,6 +357,7 @@ private fun PreviewContent(state: WorkoutSheetUiState) {
                 onDiscard = {},
                 onDiscardCancel = {},
                 onDiscardConfirm = {},
+                onSetDotsAnimated = {},
             )
         }
     }

@@ -19,7 +19,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.lukeneedham.common.debug.scale
+import com.lukeneedham.common.ui.LocalAnimationSpeed
 import com.lukeneedham.gym.generated.resources.Res
+import com.lukeneedham.common.debug.scale
+import com.lukeneedham.common.ui.LocalAnimationSpeed
 import com.lukeneedham.gym.generated.resources.workout_set_progress
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
@@ -28,7 +32,8 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 private val slotSize = 20.dp
 private val smallDotSize = 10.dp
 private val dotBorder = 2.dp
-private const val dotAnimationMillis = 300
+/** How long a dot takes to fill and change size, before the animation speed debug setting. */
+internal const val dotAnimationMillis = 300
 
 /**
  * The progress through the sets of an exercise, like a page indicator: one dot per set. A finished set is a small filled dot, a set
@@ -52,8 +57,9 @@ internal fun SetDots(setNumber: Int, setCount: Int, color: Color, modifier: Modi
 
 @Composable
 private fun SetDot(isDone: Boolean, isCurrent: Boolean, color: Color) {
-    val size = animateDpAsState(if (isCurrent) slotSize else smallDotSize, animationSpec = tween(dotAnimationMillis)).value
-    val fill = animateColorAsState(if (isDone) color else Color.Transparent, animationSpec = tween(dotAnimationMillis)).value
+    val duration = LocalAnimationSpeed.current.scale(dotAnimationMillis)
+    val size = animateDpAsState(if (isCurrent) slotSize else smallDotSize, animationSpec = tween(duration)).value
+    val fill = animateColorAsState(if (isDone) color else Color.Transparent, animationSpec = tween(duration)).value
     // The slot is as big as the biggest dot, so no dot ever moves
     Box(modifier = Modifier.size(slotSize), contentAlignment = Alignment.Center) {
         Box(

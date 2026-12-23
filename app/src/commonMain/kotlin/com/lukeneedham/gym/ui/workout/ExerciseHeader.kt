@@ -16,9 +16,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lukeneedham.common.debug.scale
+import com.lukeneedham.common.ui.LocalAnimationSpeed
 import com.lukeneedham.gym.ui.components.AppText
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
+
+private const val slideMillis = 400
 
 private data class HeaderState(
     val exerciseName: String,
@@ -41,13 +45,14 @@ internal fun ExerciseHeader(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
+    val duration = LocalAnimationSpeed.current.scale(slideMillis)
     AnimatedContent(
         targetState = HeaderState(exerciseName, exerciseNumber, setNumber, setCount, color),
         modifier = modifier.fillMaxWidth(),
         // The same exercise with another set is not a new page: the old one keeps its own state while it slides out
         contentKey = { it.exerciseNumber },
         transitionSpec = {
-            slideInHorizontally(tween(400)) { it } togetherWith slideOutHorizontally(tween(400)) { -it }
+            slideInHorizontally(tween(duration)) { it } togetherWith slideOutHorizontally(tween(duration)) { -it }
         },
         label = "ExerciseHeader",
     ) { header ->

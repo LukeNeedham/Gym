@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lukeneedham.gym.ui.theme.AppTheme
 import androidx.compose.ui.unit.lerp
+import com.lukeneedham.common.debug.scale
+import com.lukeneedham.common.ui.LocalAnimationSpeed
 import org.koin.compose.viewmodel.koinViewModel
 
 /** How much of the sheet shows at the bottom of every page when it is closed: the pages leave this much room for it. */
@@ -58,7 +60,7 @@ fun WorkoutSheet(modifier: Modifier = Modifier) {
     // Back closes the sheet before anything under it: only while it is open
     SheetBackHandler(enabled = isExpanded) { viewModel.onExpandedChange(false) }
 
-    val progress by animateFloatAsState(targetValue = if (isExpanded) 1f else 0f, animationSpec = tween(durationMillis = 300))
+    val progress by animateFloatAsState(targetValue = if (isExpanded) 1f else 0f, animationSpec = tween(durationMillis = LocalAnimationSpeed.current.scale(300)))
     val sheetColors = AppTheme.current.colors.sheet
     val navigationBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -132,6 +134,7 @@ fun WorkoutSheet(modifier: Modifier = Modifier) {
                         onDiscard = viewModel::onDiscard,
                         onDiscardCancel = viewModel::onDiscardCancel,
                         onDiscardConfirm = viewModel::onDiscardConfirm,
+                        onSetDotsAnimated = viewModel::onSetDotsAnimated,
                     )
                 }
             }

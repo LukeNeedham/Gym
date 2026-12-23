@@ -38,11 +38,9 @@ class WorkoutSheetViewModelTest {
         ),
     )
 
-    private val testDispatcher = UnconfinedTestDispatcher()
-
     @BeforeTest
     fun setUp() {
-        Dispatchers.setMain(testDispatcher)
+        Dispatchers.setMain(UnconfinedTestDispatcher())
     }
 
     @AfterTest
@@ -160,13 +158,13 @@ class WorkoutSheetViewModelTest {
         assertIs<WorkoutSheetUiState.Active>(completing)
         assertTrue(completing.isCompleting)
         assertEquals("Bench press", completing.exerciseName)
-        testDispatcher.scheduler.advanceUntilIdle() // The last dot finishes before the next exercise comes
+        viewModel.onSetDotsAnimated() // The last dot finishes before the next exercise comes
         val second = viewModel.uiState.value
         assertIs<WorkoutSheetUiState.Active>(second)
         assertEquals("Push ups", second.exerciseName)
         assertEquals("", second.weightInput)
         viewModel.onSaveSet() // Push ups, set 1
-        testDispatcher.scheduler.advanceUntilIdle()
+        viewModel.onSetDotsAnimated()
 
         assertEquals(WorkoutSheetUiState.Finished(dayName = "Push day", setsSaved = 3), viewModel.uiState.value)
         val workout = repository.workouts.value.single()

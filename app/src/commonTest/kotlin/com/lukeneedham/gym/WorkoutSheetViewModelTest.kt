@@ -154,11 +154,17 @@ class WorkoutSheetViewModelTest {
         val viewModel = started(repository, active)
         viewModel.onSaveSet() // Bench press, set 1
         viewModel.onSaveSet() // Bench press, set 2
+        val completing = viewModel.uiState.value
+        assertIs<WorkoutSheetUiState.Active>(completing)
+        assertTrue(completing.isCompleting)
+        assertEquals("Bench press", completing.exerciseName)
+        viewModel.onSetDotsAnimated() // The last dot finishes before the next exercise comes
         val second = viewModel.uiState.value
         assertIs<WorkoutSheetUiState.Active>(second)
         assertEquals("Push ups", second.exerciseName)
         assertEquals("", second.weightInput)
         viewModel.onSaveSet() // Push ups, set 1
+        viewModel.onSetDotsAnimated()
 
         assertEquals(WorkoutSheetUiState.Finished(dayName = "Push day", setsSaved = 3), viewModel.uiState.value)
         val workout = repository.workouts.value.single()

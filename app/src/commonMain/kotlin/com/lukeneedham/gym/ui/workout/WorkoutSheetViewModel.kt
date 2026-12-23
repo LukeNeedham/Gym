@@ -212,8 +212,16 @@ class WorkoutSheetViewModel(
             _uiState.value = state.copy(setNumber = state.setNumber + 1, setsDone = state.setsDone + 1)
         } else {
             progress = current.copy(sets = current.sets + set)
-            nextExercise()
+            // The last dot finishes its animation before the next exercise slides in
+            _uiState.value = state.copy(setsDone = state.setsDone + 1, isCompleting = true)
         }
+    }
+
+    /** The last dot of the exercise has finished its animation (the page waits for it, as the speed of animations is its setting): on to the next. */
+    fun onSetDotsAnimated() {
+        val state = _uiState.value as? WorkoutSheetUiState.Active ?: return
+        if (!state.isCompleting) return
+        nextExercise()
     }
 
     fun onSkipExercise() {
@@ -254,8 +262,7 @@ class WorkoutSheetViewModel(
             return
         }
         persist()
-        // Nothing can be saved while the next exercise is being read
-        _uiState.value = WorkoutSheetUiState.Loading
+        // The page stays as it is while the next exercise is read, so that it can slide out
         viewModelScope.launch { showExercise() }
     }
 

@@ -11,12 +11,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lukeneedham.common.debug.scale
+import com.lukeneedham.common.ui.LocalAnimationSpeed
 import com.lukeneedham.gym.domain.DayColor
 import com.lukeneedham.gym.generated.resources.Res
 import com.lukeneedham.gym.generated.resources.cancel
@@ -36,7 +39,6 @@ import com.lukeneedham.gym.generated.resources.workout_pick_empty
 import com.lukeneedham.gym.generated.resources.workout_pick_title
 import com.lukeneedham.gym.generated.resources.workout_reps_label
 import com.lukeneedham.gym.generated.resources.workout_save_set
-import com.lukeneedham.gym.generated.resources.workout_set_progress
 import com.lukeneedham.gym.generated.resources.workout_skip_exercise
 import com.lukeneedham.gym.generated.resources.workout_target
 import com.lukeneedham.gym.generated.resources.workout_up_next
@@ -51,8 +53,12 @@ import com.lukeneedham.gym.ui.components.InstructionsEditor
 import com.lukeneedham.gym.ui.components.InstructionsView
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.toColor
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+
+/** A short rest after the last dot has filled, to see it. */
+private const val dotsPauseMillis = 150L
 
 /**
  * What the workout sheet shows when it is open. Stateless and unaware of the sheet around it. `internal`: the screenshots use it too.
@@ -78,6 +84,7 @@ internal fun WorkoutSheetContent(
     onDiscard: () -> Unit,
     onDiscardCancel: () -> Unit,
     onDiscardConfirm: () -> Unit,
+    onSetDotsAnimated: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -116,6 +123,7 @@ internal fun WorkoutSheetContent(
                 onDiscard = onDiscard,
                 onDiscardCancel = onDiscardCancel,
                 onDiscardConfirm = onDiscardConfirm,
+                onSetDotsAnimated = onSetDotsAnimated,
             )
 
             is WorkoutSheetUiState.Finished -> {
@@ -167,8 +175,17 @@ private fun ActiveWorkout(
     onDiscard: () -> Unit,
     onDiscardCancel: () -> Unit,
     onDiscardConfirm: () -> Unit,
+    onSetDotsAnimated: () -> Unit,
 ) {
     val colors = AppTheme.current.colors
+    // The last dot of an exercise gets the time to finish before the next exercise slides in (the speed setting scales the time)
+    val dotsDuration = LocalAnimationSpeed.current.scale(dotAnimationMillis)
+    LaunchedEffect(state.isCompleting) {
+        if (state.isCompleting) {
+            delay(dotsDuration + dotsPauseMillis)
+            onSetDotsAnimated()
+        }
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(12.dp).background(state.color.toColor(colors.day), CircleShape))
         AppText(
@@ -177,7 +194,13 @@ private fun ActiveWorkout(
             color = colors.text.secondary,
         )
     }
-    AppText(text = state.exerciseName, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+    ExerciseHeader(
+        exerciseName = state.exerciseName,
+        exerciseNumber = state.exerciseNumber,
+        setNumber = if (state.isCompleting) state.setCount + 1 else state.setNumber,
+        setCount = state.setCount,
+        color = state.color.toColor(colors.day),
+    )
 
     // The set that is being done, in its own card
     Column(
@@ -187,11 +210,6 @@ private fun ActiveWorkout(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        AppText(
-            text = stringResource(Res.string.workout_set_progress, state.setNumber, state.setCount),
-            fontSize = 22.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
         AppText(
             text = stringResource(Res.string.workout_target, state.targetReps),
             fontSize = 14.sp,
@@ -339,6 +357,7 @@ private fun PreviewContent(state: WorkoutSheetUiState) {
                 onDiscard = {},
                 onDiscardCancel = {},
                 onDiscardConfirm = {},
+                onSetDotsAnimated = {},
             )
         }
     }

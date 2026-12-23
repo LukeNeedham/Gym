@@ -52,6 +52,7 @@ private fun WorkoutSheetScreenshot() {
                 onDiscard = {},
                 onDiscardCancel = {},
                 onDiscardConfirm = {},
+                onSetDotsAnimated = {},
             )
         }
     }

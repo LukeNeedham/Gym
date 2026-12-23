@@ -43,10 +43,12 @@ sealed interface WorkoutSheetUiState {
         val newInstruction: String = "",
         /** True while the person is asked to confirm that the workout is thrown away. */
         val isConfirmingDiscard: Boolean = false,
+        /** True from the last set of the exercise being saved until the next exercise slides in: all its dots show as done. */
+        val isCompleting: Boolean = false,
     ) : WorkoutSheetUiState {
         /** Reps are needed. The weight may stay empty, but not hold something that is not a number. */
         val canSaveSet: Boolean
-            get() = (repsInput.trim().toIntOrNull() ?: 0) > 0 &&
+            get() = !isCompleting && (repsInput.trim().toIntOrNull() ?: 0) > 0 &&
                 (weightInput.isBlank() || parseDecimal(weightInput) != null)
     }
 

@@ -1,0 +1,16 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj24kQtD8yk4CVWchR7J",
+  "description": "The workout sheet is now a real Material bottom sheet (`BottomSheetScaffold`), so it behaves like a native one.\n\n- **Drag, fling, swipe**: the sheet follows the finger when dragged by its tab or handle, a flick opens it full screen or closes it, and it settles on the closest position when released. Tapping the tab and the back button still toggle it.\n- **Exercise header**: the exercise name is now centered horizontally, right above its progress dots.\n\nThe sheet stays in sync with the ViewModel, so finishing or discarding a workout still closes it. Material 3 is added as a dependency for the sheet only; the app's own theme still supplies every colour.",
+  "testing": [
+    "With a workout in progress and the sheet closed, put a finger on the tab at the bottom and drag up slowly: the sheet follows the finger; release past halfway and it settles fully open",
+    "Close the sheet, then flick the tab up quickly: the sheet opens to full screen",
+    "With the sheet open, drag the tab or the handle down slowly and release near the top: it springs back open; drag it past halfway and release: it closes to the tab",
+    "With the sheet open, flick the tab down quickly: the sheet closes",
+    "Tap the tab while closed and then while open: it opens and closes",
+    "With the sheet open, press back: the sheet closes before anything else",
+    "With the sheet open, scroll the workout content: it scrolls, and pulling down at the top of the content drags the sheet down",
+    "Open the sheet during a workout: the exercise name is centered horizontally right above its progress dots",
+    "Finish or discard a workout: the sheet closes by itself and the tab shows \"Tap to start a workout\""
+  ]
+}

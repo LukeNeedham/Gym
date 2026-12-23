@@ -24,10 +24,11 @@ fun Root() {
             // The tab of the workout sheet is always at the bottom: the pages end above it, and need no navigation bar padding of their own
             val tabSpace = PaddingValues(bottom = workoutSheetPeekHeight + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding())
             Box(Modifier.fillMaxSize()) {
-                Box(Modifier.fillMaxSize().padding(tabSpace).consumeWindowInsets(tabSpace)) {
-                    AppNavigation()
+                WorkoutSheet {
+                    Box(Modifier.fillMaxSize().padding(tabSpace).consumeWindowInsets(tabSpace)) {
+                        AppNavigation()
+                    }
                 }
-                WorkoutSheet()
             }
         }
     }

@@ -1,8 +1,12 @@
 package com.lukeneedham.gym.ui.home
 
+import com.lukeneedham.gym.ui.calendar.CalendarState
 import com.lukeneedham.gym.ui.components.DaySummary
+import com.lukeneedham.gym.ui.progress.ProgressState
 
 data class HomeUiState(
-    /** The days of the plan, as an overview: a workout is started from the sheet at the bottom of the app. */
+    /** The workouts of the plan: one is started from the sheet at the bottom of the app. */
     val days: List<DaySummary>,
+    val progress: ProgressState,
+    val calendar: CalendarState,
 )

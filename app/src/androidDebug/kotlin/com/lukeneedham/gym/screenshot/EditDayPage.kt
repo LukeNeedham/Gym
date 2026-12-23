@@ -15,7 +15,7 @@ import com.lukeneedham.gym.ui.theme.AppTheme
 private fun EditDayPageScreenshot() {
     val state = EditDayUiState(
         isLoaded = true,
-        name = "Push day",
+        name = "Push",
         color = DayColor.Red,
         exercises = listOf(
             ExerciseItem(id = 1, name = "Bench press", sets = 3, reps = 8, baselineWeight = 60.0),

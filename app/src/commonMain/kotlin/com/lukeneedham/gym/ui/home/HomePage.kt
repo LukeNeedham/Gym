@@ -8,18 +8,22 @@ import org.koin.compose.viewmodel.koinViewModel
 /** The page: connects to the ViewModel and the navigation, and delegates all UI. No preview. */
 @Composable
 fun HomePage(
-    onOpenHistory: () -> Unit,
-    onOpenProgress: () -> Unit,
-    onOpenPlan: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenWorkout: (dayId: Long) -> Unit,
+    onNewWorkout: () -> Unit,
 ) {
     val viewModel = koinViewModel<HomeViewModel>()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     HomePageContent(
         state = state,
-        onOpenHistory = onOpenHistory,
-        onOpenProgress = onOpenProgress,
-        onOpenPlan = onOpenPlan,
         onOpenSettings = onOpenSettings,
+        onOpenWorkout = onOpenWorkout,
+        onNewWorkout = onNewWorkout,
+        onExerciseSelected = viewModel::onExerciseSelected,
+        onMetricSelected = viewModel::onMetricSelected,
+        onPreviousMonth = viewModel::onPreviousMonth,
+        onNextMonth = viewModel::onNextMonth,
+        onDayClick = viewModel::onDayClick,
+        onDeleteWorkout = viewModel::onDeleteWorkout,
     )
 }

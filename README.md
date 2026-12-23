@@ -9,23 +9,21 @@ A workout tracker that tells you which sets to do today, and remembers the weigh
 
 ## Description
 
-Gym is a personal workout tracker. You build a plan out of days (push day, pull day, legs) and give each day its exercises with
+Gym is a personal workout tracker. You build a plan out of workouts (push, pull, legs) and give each workout its exercises with
 the sets, the reps and, if you like, a starting weight. Each exercise can also hold instructions, such as the angle of the bench,
 the form to keep or the height of the cable, which you can write down and change at any time, also in the middle of a workout.
 
-At the gym you tap the workout tab at the bottom of the app, pick the day and the app walks you through it, one set after the other. The workout stays in that tab while you look around the rest of the app, and it is saved after every set, so you never lose your progress. The weight is filled in from the last
+At the gym you tap the workout tab at the bottom of the app, pick the workout and the app walks you through it, one set after the other. The workout stays in that tab while you look around the rest of the app, and it is saved after every set, so you never lose your progress. The weight is filled in from the last
 time you did the exercise, so you only change it when it changes. The finished workout is saved, shown on a calendar in the colour
-of its day, and charted per exercise so that you can see your weights and reps going up.
+of its workout, and charted per exercise so that you can see your weights and reps going up. The workouts, the charts and the
+calendar are all on the home page.
 
 ## Screenshots
 
 <img src="docs/screenshots/01-HomePage.png" width="240" alt="Home Page">
 <img src="docs/screenshots/02-WorkoutSheet.png" width="240" alt="Workout Sheet">
-<img src="docs/screenshots/03-CalendarPage.png" width="240" alt="Calendar Page">
-<img src="docs/screenshots/04-ProgressPage.png" width="240" alt="Progress Page">
-<img src="docs/screenshots/05-PlanPage.png" width="240" alt="Plan Page">
-<img src="docs/screenshots/06-EditDayPage.png" width="240" alt="Edit Day Page">
-<img src="docs/screenshots/07-SettingsPage.png" width="240" alt="Settings Page">
+<img src="docs/screenshots/03-EditDayPage.png" width="240" alt="Edit Day Page">
+<img src="docs/screenshots/04-SettingsPage.png" width="240" alt="Settings Page">
 
 ## Getting started as a user
 

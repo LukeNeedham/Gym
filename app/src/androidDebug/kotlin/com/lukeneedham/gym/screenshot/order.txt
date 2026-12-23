@@ -1,7 +1,4 @@
 HomePage
 WorkoutSheet
-CalendarPage
-ProgressPage
-PlanPage
 EditDayPage
 SettingsPage

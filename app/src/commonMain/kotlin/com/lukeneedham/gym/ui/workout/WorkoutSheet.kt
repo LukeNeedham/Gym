@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lukeneedham.common.debug.scale
 import com.lukeneedham.common.ui.LocalAnimationSpeed
 import com.lukeneedham.gym.ui.theme.AppTheme
+import com.lukeneedham.gym.ui.theme.WorkoutColors
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -76,7 +77,10 @@ fun WorkoutSheet(modifier: Modifier = Modifier, content: @Composable () -> Unit)
     // Back closes the sheet before anything under it: only while it is open
     SheetBackHandler(enabled = isExpanded) { scope.launch { sheetState.partialExpand() } }
 
-    val sheetColors = AppTheme.current.colors.sheet
+    // The surface of the sheet takes the colour of the workout; the pages under it keep the app's colours
+    val appColors = AppTheme.current.colors
+    val colors = state.workoutColor?.let { WorkoutColors.derive(appColors, it) } ?: appColors
+    val sheetColors = colors.sheet
     val navigationBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val topInset by animateDpAsState(
@@ -90,7 +94,7 @@ fun WorkoutSheet(modifier: Modifier = Modifier, content: @Composable () -> Unit)
         sheetPeekHeight = workoutSheetPeekHeight + navigationBarHeight,
         sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         sheetContainerColor = sheetColors.background,
-        sheetContentColor = AppTheme.current.colors.text.primary,
+        sheetContentColor = colors.text.primary,
         sheetTonalElevation = 0.dp,
         sheetShadowElevation = 8.dp,
         sheetDragHandle = {

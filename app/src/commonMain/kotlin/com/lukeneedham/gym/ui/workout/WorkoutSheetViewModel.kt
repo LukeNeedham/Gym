@@ -91,7 +91,7 @@ class WorkoutSheetViewModel(
         viewModelScope.launch {
             val loaded = repository.getDay(dayId)
             if (loaded == null || loaded.exercises.isEmpty()) {
-                _uiState.value = WorkoutSheetUiState.Empty(dayName = loaded?.name.orEmpty())
+                _uiState.value = WorkoutSheetUiState.Empty(dayName = loaded?.name.orEmpty(), workoutColor = loaded?.color)
                 return@launch
             }
             day = loaded
@@ -138,11 +138,12 @@ class WorkoutSheetViewModel(
             exerciseCount = loaded.exercises.size,
             setNumber = current.setNumber,
             setCount = exercise.sets,
-            targetReps = exercise.reps,
             nextExerciseName = upNext?.name,
             repsInput = (previous?.reps ?: exercise.reps).toString(),
             weightInput = weight?.let(::formatWeight).orEmpty(),
             setsDone = current.sets.size,
+            progressSets = countPlannedSetsDone(loaded, current.sets),
+            totalSets = loaded.exercises.sumOf { it.sets },
             instructions = exercise.instructions,
             exercises = loaded.exercises.mapIndexed { index, planned ->
                 val status = when {
@@ -255,12 +256,29 @@ class WorkoutSheetViewModel(
             progress = current.copy(sets = current.sets + set, setNumber = current.setNumber + 1)
             persist()
             // The next set of the same exercise starts with what was just done
-            _uiState.value = state.copy(setNumber = state.setNumber + 1, setsDone = state.setsDone + 1)
+            _uiState.value = state.copy(
+                setNumber = state.setNumber + 1,
+                setsDone = state.setsDone + 1,
+                progressSets = progressSetsNow(),
+            )
         } else {
             progress = current.copy(sets = current.sets + set)
             // The last dot finishes its animation before the next exercise slides in
-            _uiState.value = state.copy(setsDone = state.setsDone + 1, isCompleting = true)
+            _uiState.value = state.copy(setsDone = state.setsDone + 1, progressSets = progressSetsNow(), isCompleting = true)
         }
+    }
+
+    private fun progressSetsNow(): Int {
+        val loaded = day ?: return 0
+        return countPlannedSetsDone(loaded, progress?.sets.orEmpty())
+    }
+
+    /** The sets done that the plan asks for: going back to a finished exercise does not count its sets twice. */
+    private fun countPlannedSetsDone(loaded: WorkoutDay, sets: List<CompletedSet>): Int {
+        val done = sets.groupingBy { it.exerciseName }.eachCount()
+        return loaded.exercises.groupBy { it.name }
+            .map { (name, planned) -> minOf(done[name] ?: 0, planned.sumOf { it.sets }) }
+            .sum()
     }
 
     /** The last dot of the exercise has finished its animation (the page waits for it, as the speed of animations is its setting): on to the next. */
@@ -327,7 +345,11 @@ class WorkoutSheetViewModel(
             activeWorkoutRepository.clear()
             progress = null
             day = null
-            _uiState.value = WorkoutSheetUiState.Finished(dayName = current.dayName, setsSaved = current.sets.size)
+            _uiState.value = WorkoutSheetUiState.Finished(
+                dayName = current.dayName,
+                setsSaved = current.sets.size,
+                workoutColor = current.color,
+            )
         }
     }
 

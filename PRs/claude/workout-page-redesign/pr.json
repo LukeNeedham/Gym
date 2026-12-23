@@ -1,0 +1,22 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj248Nxyccx67LxTHDKX",
+  "description": "Changes to the current workout page:\n\n- The `Target: X reps` line is gone.\n- Reps, weight and saving are one line: a box followed by `reps`, a box followed by `kg`, and a 💪 button that saves the set.\n- The page's colours are derived from the workout's colour. Discard and delete stay red, as a warning.\n- The menu button has a white ring that fills clockwise from 12 o'clock with the share of the workout's planned sets that are done.\n- In the app's text, a push or pull session is now always a \"workout\"; \"day\" only means a day of the week or a date.\n\nThe home page now holds everything:\n\n- Workouts, progress and history are sections of the one page; the separate pages are gone.\n- The Workouts, Progress and History buttons jump to their section and stay pinned to the top once scrolled past.\n- A grey \"New workout\" card after the workouts opens the setup of a new one, which is saved once it has a name.",
+  "testing": [
+    "Start a workout and check that there is no \"Target\" line above the number boxes.",
+    "Check that the reps box, \"reps\", the weight box, \"kg\" and the bicep button are all on one line.",
+    "Tap the bicep button: the set is saved and the next set shows.",
+    "Clear the reps box: the bicep button fades and does nothing.",
+    "Check that the menu button's ring starts empty and fills clockwise from the top with every set saved.",
+    "Start workouts of different colours and check that the whole workout sheet follows each colour, and is readable in light and dark mode.",
+    "Check that the home page shows your workouts, then progress, then history.",
+    "Scroll down and check that the Workouts, Progress and History buttons stay at the top of the screen.",
+    "Tap each of the three buttons: the page scrolls to that section, with its title visible under the buttons.",
+    "Tap a workout card: its setup page opens.",
+    "Tap the grey \"New workout\" card and go back without typing: no workout is added.",
+    "Tap the grey \"New workout\" card, type a name, add an exercise and go back: the workout is in the list.",
+    "In the progress section, pick another exercise and switch between weight and reps: the chart changes.",
+    "In the history section, change month and tap a day with a workout: its sets show below the calendar.",
+    "Check that the home and edit pages say \"workout\" and not \"day\" for push or pull."
+  ]
+}

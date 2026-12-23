@@ -1,15 +1,12 @@
 package com.lukeneedham.gym.di
 
+import com.lukeneedham.common.DebugKit
 import com.lukeneedham.gym.domain.DateProvider
 import com.lukeneedham.gym.domain.SystemDateProvider
 import com.lukeneedham.gym.ui.SettingsViewModel
-import com.lukeneedham.gym.ui.calendar.CalendarViewModel
 import com.lukeneedham.gym.ui.editday.EditDayViewModel
 import com.lukeneedham.gym.ui.home.HomeViewModel
-import com.lukeneedham.gym.ui.plan.PlanViewModel
-import com.lukeneedham.gym.ui.progress.ProgressViewModel
 import com.lukeneedham.gym.ui.workout.WorkoutSheetViewModel
-import com.lukeneedham.common.DebugKit
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -22,9 +19,6 @@ object KoinModules {
         single<DateProvider> { SystemDateProvider() }
         viewModel { SettingsViewModel(isDebugEnabled = DebugKit.enabled) }
         viewModelOf(::HomeViewModel)
-        viewModelOf(::PlanViewModel)
-        viewModelOf(::CalendarViewModel)
-        viewModelOf(::ProgressViewModel)
         viewModelOf(::WorkoutSheetViewModel)
         // The pages of one day get the id of the day as a parameter: `koinViewModel(parameters = { parametersOf(dayId) })`
         viewModel { params -> EditDayViewModel(dayId = params.get<Long>(), repository = get()) }

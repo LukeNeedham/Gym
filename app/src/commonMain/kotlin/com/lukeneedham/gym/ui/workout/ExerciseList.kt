@@ -79,7 +79,7 @@ private fun ExerciseRow(exercise: ExerciseListItem, onClick: () -> Unit) {
             icon = icon,
             contentDescription = description,
             tint = when (exercise.status) {
-                ExerciseListItem.Status.Done -> colors.accent.background
+                ExerciseListItem.Status.Done -> colors.text.primary
                 ExerciseListItem.Status.Current -> colors.accent.containerText
                 ExerciseListItem.Status.NotStarted -> colors.text.secondary
             },

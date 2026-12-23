@@ -23,7 +23,9 @@ import com.lukeneedham.gym.generated.resources.edit
 import com.lukeneedham.gym.generated.resources.edit_day_color
 import com.lukeneedham.gym.generated.resources.edit_day_delete
 import com.lukeneedham.gym.generated.resources.edit_day_exercises
+import com.lukeneedham.gym.generated.resources.edit_day_name_first
 import com.lukeneedham.gym.generated.resources.edit_day_name_label
+import com.lukeneedham.gym.generated.resources.edit_day_new_title
 import com.lukeneedham.gym.generated.resources.edit_day_no_exercises
 import com.lukeneedham.gym.generated.resources.edit_day_title
 import com.lukeneedham.gym.generated.resources.exercise_form_add
@@ -70,7 +72,8 @@ internal fun EditDayPageContent(
     onDeleteDay: () -> Unit,
 ) {
     PageContainer {
-        PageHeader(title = stringResource(Res.string.edit_day_title), onBack = onBack)
+        val title = if (state.isNew) Res.string.edit_day_new_title else Res.string.edit_day_title
+        PageHeader(title = stringResource(title), onBack = onBack)
         // Not shown before the day is read: the field would be empty, and a typed name would be overwritten
         if (state.isLoaded) {
             AppTextField(
@@ -81,40 +84,44 @@ internal fun EditDayPageContent(
             )
             AppText(text = stringResource(Res.string.edit_day_color), fontSize = 13.sp)
             ColorPicker(selected = state.color, onSelected = onColorSelected)
-            AppText(
-                text = stringResource(Res.string.edit_day_exercises),
-                fontSize = 18.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-            if (state.exercises.isEmpty()) {
-                AppText(text = stringResource(Res.string.edit_day_no_exercises), fontSize = 16.sp)
-            }
-            state.exercises.forEach { exercise ->
-                ExerciseRow(
-                    exercise = exercise,
-                    onEdit = { onEditExercise(exercise.id) },
-                    onDelete = { onDeleteExercise(exercise.id) },
+            if (!state.isSaved) {
+                AppText(text = stringResource(Res.string.edit_day_name_first), fontSize = 16.sp)
+            } else {
+                AppText(
+                    text = stringResource(Res.string.edit_day_exercises),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                if (state.exercises.isEmpty()) {
+                    AppText(text = stringResource(Res.string.edit_day_no_exercises), fontSize = 16.sp)
+                }
+                state.exercises.forEach { exercise ->
+                    ExerciseRow(
+                        exercise = exercise,
+                        onEdit = { onEditExercise(exercise.id) },
+                        onDelete = { onDeleteExercise(exercise.id) },
+                    )
+                }
+                ExerciseForm(
+                    form = state.form,
+                    onNameChange = onFormNameChange,
+                    onSetsChange = onFormSetsChange,
+                    onRepsChange = onFormRepsChange,
+                    onWeightChange = onFormWeightChange,
+                    onInstructionChange = onFormInstructionChange,
+                    onInstructionDelete = onFormInstructionDelete,
+                    onNewInstructionChange = onFormNewInstructionChange,
+                    onAddInstruction = onFormAddInstruction,
+                    onSave = onSaveExercise,
+                    onCancel = onCancelEdit,
+                )
+                AppButton(
+                    text = stringResource(Res.string.edit_day_delete),
+                    onClick = onDeleteDay,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = AppButtonStyle.Danger,
                 )
             }
-            ExerciseForm(
-                form = state.form,
-                onNameChange = onFormNameChange,
-                onSetsChange = onFormSetsChange,
-                onRepsChange = onFormRepsChange,
-                onWeightChange = onFormWeightChange,
-                onInstructionChange = onFormInstructionChange,
-                onInstructionDelete = onFormInstructionDelete,
-                onNewInstructionChange = onFormNewInstructionChange,
-                onAddInstruction = onFormAddInstruction,
-                onSave = onSaveExercise,
-                onCancel = onCancelEdit,
-            )
-            AppButton(
-                text = stringResource(Res.string.edit_day_delete),
-                onClick = onDeleteDay,
-                modifier = Modifier.fillMaxWidth(),
-                style = AppButtonStyle.Danger,
-            )
         }
     }
 }
@@ -233,7 +240,7 @@ private fun ExerciseForm(
 private fun Preview() {
     val state = EditDayUiState(
         isLoaded = true,
-        name = "Push day",
+        name = "Push",
         color = DayColor.Red,
         exercises = listOf(
             ExerciseItem(id = 1, name = "Bench press", sets = 3, reps = 8, baselineWeight = 60.0),

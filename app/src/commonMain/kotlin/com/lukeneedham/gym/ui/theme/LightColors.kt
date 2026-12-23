@@ -36,5 +36,6 @@ internal val LightColors = AppThemeValues.Colors(
         text = Color(0xFF111111),
     ),
     progressRing = Color(0xFFFFFFFF),
+    arrowRing = Color(0xFFFFFFFF),
     newWorkout = Color(0xFFC4C4CA),
 )

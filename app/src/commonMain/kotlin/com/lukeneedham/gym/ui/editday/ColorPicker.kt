@@ -5,8 +5,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -25,26 +25,26 @@ import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 /** One swatch for each colour a day can have: the selected one has a ring. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ColorPicker(selected: DayColor, onSelected: (DayColor) -> Unit) {
     val colors = AppTheme.current.colors
     val names = stringArrayResource(Res.array.day_color_names)
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        DayColor.entries.chunked(4).forEach { rowColors ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                rowColors.forEach { color ->
-                    val ring = if (color == selected) colors.text.primary else colors.border
-                    Box(
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(color.toColor(colors.day))
-                            .border(if (color == selected) 3.dp else 1.dp, ring, CircleShape)
-                            .semantics { contentDescription = names[color.ordinal] }
-                            .clickable(role = Role.RadioButton) { onSelected(color) },
-                    )
-                }
-            }
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        DayColor.entries.forEach { color ->
+            val ring = if (color == selected) colors.text.primary else colors.border
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(color.toColor(colors.day))
+                    .border(if (color == selected) 3.dp else 1.dp, ring, CircleShape)
+                    .semantics { contentDescription = names[color.ordinal] }
+                    .clickable(role = Role.RadioButton) { onSelected(color) },
+            )
         }
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -200,6 +201,7 @@ private fun ActiveWorkout(
     }
     ExerciseHeader(
         exerciseName = state.exerciseName,
+        workoutExerciseNames = state.exercises.map { it.name },
         exerciseNumber = state.exerciseNumber,
         setNumber = if (state.isCompleting) state.setCount + 1 else state.setNumber,
         setCount = state.setCount,
@@ -213,22 +215,22 @@ private fun ActiveWorkout(
             .background(colors.card, RoundedCornerShape(24.dp))
             .padding(16.dp),
     ) {
-        // One line: reps and weight share the width that the save button leaves
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // One line: the boxes have a fixed width, and what is left is split evenly between the two gaps
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             UnitTextField(
                 value = state.repsInput,
                 onValueChange = onRepsChange,
                 unit = stringResource(Res.string.workout_reps_unit),
-                modifier = Modifier.weight(1f),
                 keyboardType = KeyboardType.Number,
             )
+            Spacer(Modifier.weight(1f))
             UnitTextField(
                 value = state.weightInput,
                 onValueChange = onWeightChange,
                 unit = stringResource(Res.string.workout_weight_unit),
-                modifier = Modifier.weight(1f),
                 keyboardType = KeyboardType.Decimal,
             )
+            Spacer(Modifier.weight(1f))
             SaveSetButton(enabled = state.canSaveSet, onClick = onSaveSet)
         }
     }

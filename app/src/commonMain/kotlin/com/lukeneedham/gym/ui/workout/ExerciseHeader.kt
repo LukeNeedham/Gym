@@ -7,13 +7,16 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -28,6 +31,7 @@ private const val slideMillis = 400
 
 private data class HeaderState(
     val exerciseName: String,
+    val workoutExerciseNames: List<String>,
     val exerciseNumber: Int,
     val setNumber: Int,
     val setCount: Int,
@@ -37,10 +41,13 @@ private data class HeaderState(
 /**
  * The name of the exercise and the dots of its sets. When the exercise changes, all of it slides out to the left and the next
  * one slides in from the right; a change of set only animates the dots.
+ *
+ * The name is always as high as the longest of [workoutExerciseNames], so that nothing under it moves from one exercise to the next.
  */
 @Composable
 internal fun ExerciseHeader(
     exerciseName: String,
+    workoutExerciseNames: List<String>,
     exerciseNumber: Int,
     setNumber: Int,
     setCount: Int,
@@ -49,7 +56,7 @@ internal fun ExerciseHeader(
 ) {
     val duration = LocalAnimationSpeed.current.scale(slideMillis)
     AnimatedContent(
-        targetState = HeaderState(exerciseName, exerciseNumber, setNumber, setCount, color),
+        targetState = HeaderState(exerciseName, workoutExerciseNames, exerciseNumber, setNumber, setCount, color),
         modifier = modifier.fillMaxWidth(),
         // The same exercise with another set is not a new page: the old one keeps its own state while it slides out
         contentKey = { it.exerciseNumber },
@@ -63,16 +70,27 @@ internal fun ExerciseHeader(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AppText(
-                text = header.exerciseName,
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                // Never seen or read out: laid out on top of each other, they make the box as high as the highest of them
+                header.workoutExerciseNames.forEach { name ->
+                    ExerciseName(name = name, modifier = Modifier.alpha(0f).clearAndSetSemantics {})
+                }
+                ExerciseName(name = header.exerciseName)
+            }
             SetDots(setNumber = header.setNumber, setCount = header.setCount, color = header.color)
         }
     }
+}
+
+@Composable
+private fun ExerciseName(name: String, modifier: Modifier = Modifier) {
+    AppText(
+        text = name,
+        fontSize = 32.sp,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center,
+        modifier = modifier.fillMaxWidth(),
+    )
 }
 
 @Preview
@@ -82,6 +100,7 @@ private fun Preview() {
         Column(Modifier.background(AppTheme.current.colors.sheet.background).padding(16.dp)) {
             ExerciseHeader(
                 exerciseName = "Bench press",
+                workoutExerciseNames = listOf("Bench press", "Single arm cable lateral raise behind the back"),
                 exerciseNumber = 1,
                 setNumber = 2,
                 setCount = 3,

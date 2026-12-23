@@ -37,6 +37,8 @@ import com.lukeneedham.gym.generated.resources.set_line_weight
 import com.lukeneedham.gym.generated.resources.weekday_letters
 import com.lukeneedham.gym.ui.components.AppButton
 import com.lukeneedham.gym.ui.components.AppButtonStyle
+import com.lukeneedham.gym.ui.components.AppIconButton
+import com.lukeneedham.gym.ui.components.AppIcons
 import com.lukeneedham.gym.ui.components.AppText
 import com.lukeneedham.gym.ui.format.formatWeight
 import com.lukeneedham.gym.ui.theme.AppTheme
@@ -60,10 +62,11 @@ fun CalendarSection(
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         AppText(text = stringResource(Res.string.calendar_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppButton(
-                text = stringResource(Res.string.calendar_previous_month),
+            AppIconButton(
+                icon = AppIcons.chevronLeft,
+                contentDescription = stringResource(Res.string.calendar_previous_month),
                 onClick = onPreviousMonth,
-                style = AppButtonStyle.Secondary,
+                modifier = Modifier.border(1.dp, AppTheme.current.colors.arrowRing, CircleShape),
             )
             AppText(
                 text = "${monthNames[state.monthIndex]} ${state.year}",
@@ -72,10 +75,11 @@ fun CalendarSection(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f),
             )
-            AppButton(
-                text = stringResource(Res.string.calendar_next_month),
+            AppIconButton(
+                icon = AppIcons.chevronRight,
+                contentDescription = stringResource(Res.string.calendar_next_month),
                 onClick = onNextMonth,
-                style = AppButtonStyle.Secondary,
+                modifier = Modifier.border(1.dp, AppTheme.current.colors.arrowRing, CircleShape),
             )
         }
         MonthGrid(state = state, onDayClick = onDayClick)

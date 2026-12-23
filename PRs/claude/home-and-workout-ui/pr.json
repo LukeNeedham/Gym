@@ -1,0 +1,17 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj26aKybf3ruHQKiXZDj",
+  "description": "Home page:\n\n- The \"Ready to train?\" box is gone.\n- 100dp between sections, and 100dp below the last one.\n- The history's Previous and Next buttons are chevrons in a white circle.\n\nEditing a workout:\n\n- The colours wrap in a flow row.\n- Each exercise has pencil and bin icon buttons instead of Edit and Delete.\n\nWorkout in progress:\n\n- The reps and weight boxes are 4em wide, with the free space split evenly after \"reps\" and after \"kg\".\n- The exercise name is always as high as the longest name in the workout, and shorter names are centred in it.\n- Empty instructions read \"None\".",
+  "testing": [
+    "Open the home page and check that there is no \"Ready to train?\" box.",
+    "Check that there is a large gap between workouts, progress and history, and below the history.",
+    "Tap the Workouts, Progress and History buttons: each section's title shows right under the buttons.",
+    "In the history, check that the chevrons sit in white circles and change the month.",
+    "Edit a workout on a narrow screen or with a large display size: the colours wrap onto more lines.",
+    "Check that the pencil icon edits an exercise and the bin icon deletes it.",
+    "During a workout, check that the reps and kg boxes are the same width and that 4 digits fit in each.",
+    "Check that the space after \"reps\" equals the space after \"kg\".",
+    "In a workout with a very long exercise name, move between exercises: the dots and boxes under the name stay in place.",
+    "Check that an exercise without instructions shows \"None\"."
+  ]
+}

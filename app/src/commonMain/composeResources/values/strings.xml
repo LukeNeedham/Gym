@@ -9,7 +9,7 @@
     <string name="set_line_weight">Set %1$d: %2$d reps @ %3$s kg</string>
 
     <string name="instructions_title">Instructions</string>
-    <string name="instructions_empty">Nothing noted yet: the angle of the bench, how to hold the bar, the height of the cable.</string>
+    <string name="instructions_empty">None</string>
     <string name="instructions_item_label">Instruction %1$d</string>
     <string name="instructions_new_label">New instruction</string>
     <string name="instructions_add">Add instruction</string>
@@ -19,7 +19,6 @@
     <string name="settings_title">Settings</string>
 
     <string name="home_title">Gym</string>
-    <string name="home_start_hint">Ready to train? Tap the bar at the bottom to start a workout, and you can leave it any time without losing a set.</string>
     <string name="home_days_title">Your workouts</string>
     <string name="home_history">History</string>
     <string name="home_progress">Progress</string>

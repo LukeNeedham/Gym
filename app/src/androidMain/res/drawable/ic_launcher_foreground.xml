@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A placeholder: a white diamond inside the safe zone. Replace it with the app's own icon. app-icon.png at the repo root
-     is rendered from this by CI (docs/app-icon.md in ci-workflows). -->
+<!-- A dumbbell, white, inside the adaptive icon's safe zone. app-icon.png at the repo root is rendered from this by CI. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -8,5 +7,17 @@
     android:viewportHeight="108">
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,30L78,54L54,78L30,54Z" />
+        android:pathData="M41,51H67V57H41Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,36H41V72H34Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M67,36H74V72H67Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,43H34V65H28Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M74,43H80V65H74Z" />
 </vector>

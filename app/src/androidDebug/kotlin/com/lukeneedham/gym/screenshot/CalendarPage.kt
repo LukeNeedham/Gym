@@ -36,7 +36,7 @@ private fun CalendarPageScreenshot() {
         selectedWorkouts = listOf(
             CompletedWorkout(
                 id = 1,
-                dayName = "Push day",
+                dayName = "Push",
                 color = DayColor.Red,
                 date = LocalDate(2026, 12, 15),
                 sets = listOf(

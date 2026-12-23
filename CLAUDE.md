@@ -54,3 +54,7 @@
   push (the README, the screenshots), so your local copy of the remote branch is out of date and Git thinks commits are local only. Never amend,
   rebase or force-push to silence the hook, never edit the hook, and do not write about it at length.
 <!-- ci-workflows:end -->
+
+## Wording
+
+In anything the user reads, "day" means only a day of the week or a date. A push, pull or other training session in the plan is a "workout".

@@ -35,4 +35,5 @@ internal val LightColors = AppThemeValues.Colors(
         pink = Color(0xFFEC407A),
         text = Color(0xFF111111),
     ),
+    progressRing = Color(0xFFFFFFFF),
 )

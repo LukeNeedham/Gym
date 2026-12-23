@@ -127,6 +127,32 @@ class WorkoutSheetViewModelTest {
     }
 
     @Test
+    fun theProgressFillsWithEverySet() {
+        val viewModel = started()
+        fun active() = viewModel.uiState.value as WorkoutSheetUiState.Active
+        assertEquals(3, active().totalSets)
+        assertEquals(0, active().progressSets)
+
+        viewModel.onSaveSet()
+
+        assertEquals(1, active().progressSets)
+    }
+
+    @Test
+    fun aSetDoneAgainCountsOnceTowardsTheProgress() {
+        val viewModel = started()
+        fun active() = viewModel.uiState.value as WorkoutSheetUiState.Active
+        viewModel.onSaveSet()
+        viewModel.onSaveSet()
+        viewModel.onSetDotsAnimated()
+        viewModel.onJumpToExercise(0)
+
+        viewModel.onSaveSet()
+
+        assertEquals(2, active().progressSets)
+    }
+
+    @Test
     fun aWorkoutInProgressIsPickedUpAgainWhereItWasLeft() {
         val active = FakeActiveWorkoutRepository(
             WorkoutProgress(
@@ -167,7 +193,7 @@ class WorkoutSheetViewModelTest {
         viewModel.onSaveSet() // Push ups, set 1
         viewModel.onSetDotsAnimated()
 
-        assertEquals(WorkoutSheetUiState.Finished(dayName = "Push day", setsSaved = 3), viewModel.uiState.value)
+        assertEquals(WorkoutSheetUiState.Finished(dayName = "Push day", setsSaved = 3, workoutColor = DayColor.Red), viewModel.uiState.value)
         val workout = repository.workouts.value.single()
         assertEquals(today, workout.date)
         assertEquals("Push day", workout.dayName)
@@ -255,7 +281,7 @@ class WorkoutSheetViewModelTest {
         viewModel.onSkipExercise()
         viewModel.onSkipExercise()
         assertEquals(emptyList(), repository.workouts.value)
-        assertEquals(WorkoutSheetUiState.Finished(dayName = "Push day", setsSaved = 0), viewModel.uiState.value)
+        assertEquals(WorkoutSheetUiState.Finished(dayName = "Push day", setsSaved = 0, workoutColor = DayColor.Red), viewModel.uiState.value)
     }
 
     @Test

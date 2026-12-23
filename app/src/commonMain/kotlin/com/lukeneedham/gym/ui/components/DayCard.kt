@@ -67,5 +67,5 @@ fun DayCard(day: DaySummary, onClick: () -> Unit, modifier: Modifier = Modifier)
 @Preview
 @Composable
 private fun Preview() {
-    AppTheme { DayCard(day = DaySummary(id = 1, name = "Push day", color = DayColor.Red, exerciseCount = 5), onClick = {}) }
+    AppTheme { DayCard(day = DaySummary(id = 1, name = "Push", color = DayColor.Red, exerciseCount = 5), onClick = {}) }
 }

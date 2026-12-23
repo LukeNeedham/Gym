@@ -14,8 +14,8 @@ import com.lukeneedham.gym.ui.theme.AppTheme
 private fun PlanPageScreenshot() {
     val state = PlanUiState(
         days = listOf(
-            DaySummary(id = 1, name = "Push day", color = DayColor.Red, exerciseCount = 5),
-            DaySummary(id = 2, name = "Pull day", color = DayColor.Blue, exerciseCount = 5),
+            DaySummary(id = 1, name = "Push", color = DayColor.Red, exerciseCount = 5),
+            DaySummary(id = 2, name = "Pull", color = DayColor.Blue, exerciseCount = 5),
         ),
         newDayName = "",
     )

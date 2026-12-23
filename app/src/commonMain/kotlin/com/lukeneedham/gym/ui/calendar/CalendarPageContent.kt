@@ -222,7 +222,7 @@ private fun Preview() {
         selectedWorkouts = listOf(
             CompletedWorkout(
                 id = 1,
-                dayName = "Push day",
+                dayName = "Push",
                 color = DayColor.Red,
                 date = LocalDate(2026, 12, 16),
                 sets = listOf(

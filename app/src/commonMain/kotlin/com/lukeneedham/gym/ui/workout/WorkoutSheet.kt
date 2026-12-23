@@ -1,119 +1,131 @@
 package com.lukeneedham.gym.ui.workout
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.statusBars
+import androidx.compose.material3.BottomSheetScaffold
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetScaffoldState
+import androidx.compose.material3.rememberStandardBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.lukeneedham.gym.ui.theme.AppTheme
-import androidx.compose.ui.unit.lerp
 import com.lukeneedham.common.debug.scale
 import com.lukeneedham.common.ui.LocalAnimationSpeed
+import com.lukeneedham.gym.ui.theme.AppTheme
+import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
 /** How much of the sheet shows at the bottom of every page when it is closed: the pages leave this much room for it. */
 val workoutSheetPeekHeight: Dp = 72.dp
 
-private val fullSwipeVelocity = 300f
+private val handleAreaHeight = 12.dp
 
 /**
- * The workout sheet: a tab at the bottom of every page that opens into a full page. Only the container (surface, handle, drag,
- * animation and insets): the tab is [WorkoutPeek] and what it opens to is [WorkoutSheetContent].
+ * The workout sheet: a Material standard bottom sheet whose tab is always at the bottom of every page. It follows the finger,
+ * flings open or closed and settles on its own. Only the container (surface, handle, drag, insets): the tab is [WorkoutPeek]
+ * and what it opens to is [WorkoutSheetContent]. The pages are its [content].
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WorkoutSheet(modifier: Modifier = Modifier) {
+fun WorkoutSheet(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val viewModel = koinViewModel<WorkoutSheetViewModel>()
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val isExpanded by viewModel.isExpanded.collectAsStateWithLifecycle()
 
-    // Back closes the sheet before anything under it: only while it is open
-    SheetBackHandler(enabled = isExpanded) { viewModel.onExpandedChange(false) }
+    val sheetState = rememberStandardBottomSheetState(initialValue = SheetValue.PartiallyExpanded, skipHiddenState = true)
+    val scaffoldState = rememberBottomSheetScaffoldState(bottomSheetState = sheetState)
+    val scope = rememberCoroutineScope()
 
-    val progress by animateFloatAsState(targetValue = if (isExpanded) 1f else 0f, animationSpec = tween(durationMillis = LocalAnimationSpeed.current.scale(300)))
+    // The ViewModel closes the sheet when a workout ends, and the sheet tells it when the user drags it: each follows the other
+    LaunchedEffect(isExpanded) {
+        if (isExpanded && sheetState.currentValue != SheetValue.Expanded) sheetState.expand()
+        if (!isExpanded && sheetState.currentValue != SheetValue.PartiallyExpanded) sheetState.partialExpand()
+    }
+    val isSheetExpanded = sheetState.currentValue == SheetValue.Expanded
+    LaunchedEffect(isSheetExpanded) { viewModel.onExpandedChange(isSheetExpanded) }
+
+    // Back closes the sheet before anything under it: only while it is open
+    SheetBackHandler(enabled = isExpanded) { scope.launch { sheetState.partialExpand() } }
+
     val sheetColors = AppTheme.current.colors.sheet
     val navigationBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val statusBarHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val topInset by animateDpAsState(
+        targetValue = if (sheetState.targetValue == SheetValue.Expanded) statusBarHeight else 0.dp,
+        animationSpec = tween(LocalAnimationSpeed.current.scale(200)),
+    )
 
-    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-        val height = lerp(workoutSheetPeekHeight + navigationBarHeight, maxHeight, progress)
-        val cornerRadius = lerp(28.dp, 0.dp, progress)
-        val shape = RoundedCornerShape(topStart = cornerRadius, topEnd = cornerRadius)
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .height(height)
-                .shadow(elevation = 8.dp, shape = shape)
-                .clip(shape)
-                .background(sheetColors.background)
-                .padding(top = statusBarHeight * progress),
-        ) {
-            // The tab: tapping it or swiping it opens the sheet, and tapping or swiping down closes it
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .draggable(
-                        state = rememberDraggableState { },
-                        orientation = Orientation.Vertical,
-                        onDragStopped = { velocity ->
-                            if (velocity < -fullSwipeVelocity) viewModel.onExpandedChange(true)
-                            if (velocity > fullSwipeVelocity) viewModel.onExpandedChange(false)
-                        },
-                    )
-                    .clickable(role = Role.Button) { viewModel.onExpandedChange(!isExpanded) },
+    BottomSheetScaffold(
+        modifier = modifier.fillMaxSize(),
+        scaffoldState = scaffoldState,
+        sheetPeekHeight = workoutSheetPeekHeight + navigationBarHeight,
+        sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        sheetContainerColor = sheetColors.background,
+        sheetContentColor = AppTheme.current.colors.text.primary,
+        sheetTonalElevation = 0.dp,
+        sheetShadowElevation = 8.dp,
+        sheetDragHandle = {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(handleAreaHeight).padding(top = 8.dp),
+                contentAlignment = Alignment.TopCenter,
             ) {
                 Box(
                     modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(top = 8.dp)
                         .width(32.dp)
                         .height(4.dp)
                         .clip(RoundedCornerShape(2.dp))
                         .background(sheetColors.handle),
                 )
-                WorkoutPeek(state = state, isExpanded = isExpanded, modifier = Modifier.height(workoutSheetPeekHeight - 12.dp))
             }
-            // Not even laid out while the sheet is closed
-            if (progress > 0f) {
+        },
+        containerColor = Color.Transparent,
+        sheetContent = {
+            Column(modifier = Modifier.fillMaxWidth().fillMaxHeight().padding(top = topInset)) {
+                // The tab: tapping it toggles the sheet; dragging it is the sheet's own drag
+                WorkoutPeek(
+                    state = state,
+                    isExpanded = isExpanded,
+                    modifier = Modifier
+                        .height(workoutSheetPeekHeight - handleAreaHeight)
+                        .clickable(role = Role.Button) {
+                            scope.launch { if (isSheetExpanded) sheetState.partialExpand() else sheetState.expand() }
+                        },
+                )
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .alpha(progress)
                         .navigationBarsPadding()
                         .imePadding()
                         .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(0.dp),
                 ) {
                     WorkoutSheetContent(
                         state = state,
@@ -138,6 +150,8 @@ fun WorkoutSheet(modifier: Modifier = Modifier) {
                     )
                 }
             }
-        }
+        },
+    ) {
+        content()
     }
 }

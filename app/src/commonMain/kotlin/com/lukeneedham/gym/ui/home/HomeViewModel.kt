@@ -50,15 +50,17 @@ class HomeViewModel(
     }
 
     fun onPreviousMonth() {
-        calendar.update { it.moveMonth(-1, today) }
+        val shown = uiState.value.calendar
+        if (shown.canGoPrevious) calendar.value = shown.selection.moveMonth(-1, today)
     }
 
     fun onNextMonth() {
-        calendar.update { it.moveMonth(1, today) }
+        val shown = uiState.value.calendar
+        if (shown.canGoNext) calendar.value = shown.selection.moveMonth(1, today)
     }
 
     fun onDayClick(dayOfMonth: Int) {
-        calendar.update { it.selectDay(dayOfMonth) }
+        calendar.value = uiState.value.calendar.selection.selectDay(dayOfMonth)
     }
 
     fun onDeleteWorkout(workoutId: Long) {

@@ -5,8 +5,8 @@
     <string name="cancel">Cancel</string>
     <string name="edit">Edit</string>
     <string name="day_exercise_count">%1$d exercises</string>
-    <string name="set_line">Set %1$d: %2$d reps</string>
-    <string name="set_line_weight">Set %1$d: %2$d reps @ %3$s kg</string>
+    <string name="calendar_set_reps">%1$d reps</string>
+    <string name="calendar_set_weight">%1$s kg</string>
 
     <string name="instructions_title">Instructions</string>
     <string name="instructions_empty">None</string>
@@ -121,7 +121,6 @@
 
     <string name="progress_title">Progress</string>
     <string name="progress_empty">Finish a workout and your charts will show up here.</string>
-    <string name="progress_exercise_label">Exercise</string>
     <string name="progress_metric_weight">Top weight (kg)</string>
     <string name="progress_metric_reps">Total reps</string>
     <string name="progress_date">%1$d/%2$d</string>

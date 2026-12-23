@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lukeneedham.gym.generated.resources.Res
 import com.lukeneedham.gym.generated.resources.progress_empty
-import com.lukeneedham.gym.generated.resources.progress_exercise_label
 import com.lukeneedham.gym.generated.resources.progress_metric_reps
 import com.lukeneedham.gym.generated.resources.progress_metric_weight
 import com.lukeneedham.gym.generated.resources.progress_title
@@ -44,7 +43,6 @@ fun ProgressSection(
         if (state.exercises.isEmpty()) {
             AppText(text = stringResource(Res.string.progress_empty), fontSize = 16.sp)
         } else {
-            AppText(text = stringResource(Res.string.progress_exercise_label), fontSize = 13.sp)
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

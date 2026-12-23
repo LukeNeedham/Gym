@@ -47,7 +47,7 @@ private const val historyIndex = 4
 private val itemGap = 16.dp
 
 /** The space from the bottom of a section to the top of the next one, and under the last one. */
-private val sectionGap = 100.dp
+private val sectionGap = 70.dp
 
 /**
  * All of the page's UI: one list with the workouts, the progress and the history. `internal`: the screenshots of the app use it too.

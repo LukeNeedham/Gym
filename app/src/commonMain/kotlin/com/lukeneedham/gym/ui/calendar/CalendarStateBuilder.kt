@@ -10,7 +10,13 @@ import kotlinx.datetime.plus
 object CalendarStateBuilder {
 
     fun build(workouts: List<CompletedWorkout>, selection: CalendarSelection, today: LocalDate): CalendarState {
-        val first = selection.month
+        // The calendar goes from the month of the first workout to the current one
+        val currentMonth = CalendarSelection.of(today).month
+        val firstWorkoutMonth = workouts.minOfOrNull { it.date }?.let { CalendarSelection.of(it).month }
+        val earliestMonth = minOf(firstWorkoutMonth ?: currentMonth, currentMonth)
+        // The month that is looked at can fall outside, when the first workout is deleted
+        val shown = selection.within(earliestMonth, currentMonth, today)
+        val first = shown.month
         val daysInMonth = first.plus(1, DateTimeUnit.MONTH).minus(1, DateTimeUnit.DAY).dayOfMonth
         val workoutsByDate = workouts.groupBy { it.date }
         val days = (1..daysInMonth).map { dayOfMonth ->
@@ -19,7 +25,7 @@ object CalendarStateBuilder {
                 dayOfMonth = dayOfMonth,
                 color = workoutsByDate[date]?.firstOrNull()?.color,
                 isToday = date == today,
-                isSelected = date == selection.selected,
+                isSelected = date == shown.selected,
             )
         }
         return CalendarState(
@@ -28,8 +34,11 @@ object CalendarStateBuilder {
             // Monday is the first day of the week, and the first entry of DayOfWeek
             leadingBlanks = first.dayOfWeek.ordinal,
             days = days,
-            selectedDate = selection.selected,
-            selectedWorkouts = workoutsByDate[selection.selected].orEmpty(),
+            selectedDate = shown.selected,
+            selectedWorkouts = workoutsByDate[shown.selected].orEmpty(),
+            selection = shown,
+            canGoPrevious = first > earliestMonth,
+            canGoNext = first < currentMonth,
         )
     }
 }

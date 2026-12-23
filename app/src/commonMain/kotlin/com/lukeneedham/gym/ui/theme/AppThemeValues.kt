@@ -33,6 +33,8 @@ data class AppThemeValues(
         val day: Day,
         /** The ring around the menu button that fills up as the workout goes on. */
         val progressRing: Color,
+        /** The strip of the card that sets up a new workout: it has no colour of its own yet. */
+        val newWorkout: Color,
     ) {
         /** The text on the [background] and on a [card]. */
         @Immutable

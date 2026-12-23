@@ -38,8 +38,6 @@ import com.lukeneedham.gym.generated.resources.weekday_letters
 import com.lukeneedham.gym.ui.components.AppButton
 import com.lukeneedham.gym.ui.components.AppButtonStyle
 import com.lukeneedham.gym.ui.components.AppText
-import com.lukeneedham.gym.ui.components.PageContainer
-import com.lukeneedham.gym.ui.components.PageHeader
 import com.lukeneedham.gym.ui.format.formatWeight
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.toColor
@@ -48,19 +46,19 @@ import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
-/** All of the page's UI. `internal`: the screenshots of the app use it too. */
+/** The history: a month with the workouts that were done, and those of the selected day. */
 @Composable
-internal fun CalendarPageContent(
-    state: CalendarUiState,
-    onBack: () -> Unit,
+fun CalendarSection(
+    state: CalendarState,
     onPreviousMonth: () -> Unit,
     onNextMonth: () -> Unit,
     onDayClick: (dayOfMonth: Int) -> Unit,
     onDeleteWorkout: (workoutId: Long) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val monthNames = stringArrayResource(Res.array.month_names)
-    PageContainer {
-        PageHeader(title = stringResource(Res.string.calendar_title), onBack = onBack)
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        AppText(text = stringResource(Res.string.calendar_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         Row(verticalAlignment = Alignment.CenterVertically) {
             AppButton(
                 text = stringResource(Res.string.calendar_previous_month),
@@ -86,7 +84,7 @@ internal fun CalendarPageContent(
 }
 
 @Composable
-private fun MonthGrid(state: CalendarUiState, onDayClick: (Int) -> Unit) {
+private fun MonthGrid(state: CalendarState, onDayClick: (Int) -> Unit) {
     val weekdayLetters = stringArrayResource(Res.array.weekday_letters)
     // Empty cells before the 1st and after the last day, so that every row has seven cells
     val cells: List<CalendarDay?> = List(state.leadingBlanks) { null } + state.days
@@ -142,7 +140,7 @@ private fun DayCell(day: CalendarDay, onClick: () -> Unit, modifier: Modifier) {
 }
 
 @Composable
-private fun SelectedDay(state: CalendarUiState, monthNames: List<String>, onDeleteWorkout: (Long) -> Unit) {
+private fun SelectedDay(state: CalendarState, monthNames: List<String>, onDeleteWorkout: (Long) -> Unit) {
     val date = state.selectedDate
     AppText(
         text = stringResource(
@@ -202,7 +200,7 @@ private fun setLine(set: CompletedSet): String =
 @Preview
 @Composable
 private fun Preview() {
-    val state = CalendarUiState(
+    val state = CalendarState(
         year = 2026,
         monthIndex = 11,
         leadingBlanks = 1,
@@ -233,6 +231,6 @@ private fun Preview() {
         ),
     )
     AppTheme {
-        CalendarPageContent(state, onBack = {}, onPreviousMonth = {}, onNextMonth = {}, onDayClick = {}, onDeleteWorkout = {})
+        CalendarSection(state, onPreviousMonth = {}, onNextMonth = {}, onDayClick = {}, onDeleteWorkout = {})
     }
 }

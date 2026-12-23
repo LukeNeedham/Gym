@@ -11,4 +11,5 @@ description: |
 
   At the gym you tap the workout tab at the bottom of the app, pick the workout and the app walks you through it, one set after the other. The workout stays in that tab while you look around the rest of the app, and it is saved after every set, so you never lose your progress. The weight is filled in from the last
   time you did the exercise, so you only change it when it changes. The finished workout is saved, shown on a calendar in the colour
-  of its workout, and charted per exercise so that you can see your weights and reps going up.
+  of its workout, and charted per exercise so that you can see your weights and reps going up. The workouts, the charts and the
+  calendar are all on the home page.

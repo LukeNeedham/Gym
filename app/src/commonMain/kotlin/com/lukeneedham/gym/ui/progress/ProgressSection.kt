@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -15,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lukeneedham.gym.generated.resources.Res
@@ -23,26 +25,22 @@ import com.lukeneedham.gym.generated.resources.progress_exercise_label
 import com.lukeneedham.gym.generated.resources.progress_metric_reps
 import com.lukeneedham.gym.generated.resources.progress_metric_weight
 import com.lukeneedham.gym.generated.resources.progress_title
-import com.lukeneedham.gym.ui.components.AppButton
-import com.lukeneedham.gym.ui.components.AppButtonStyle
 import com.lukeneedham.gym.ui.components.AppText
-import com.lukeneedham.gym.ui.components.PageContainer
-import com.lukeneedham.gym.ui.components.PageHeader
 import com.lukeneedham.gym.ui.theme.AppTheme
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
-/** All of the page's UI. `internal`: the screenshots of the app use it too. */
+/** The progress: a chart of one exercise over the workouts that were done. */
 @Composable
-internal fun ProgressPageContent(
-    state: ProgressUiState,
-    onBack: () -> Unit,
+fun ProgressSection(
+    state: ProgressState,
     onExerciseSelected: (String) -> Unit,
     onMetricSelected: (ProgressMetric) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    PageContainer {
-        PageHeader(title = stringResource(Res.string.progress_title), onBack = onBack)
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        AppText(text = stringResource(Res.string.progress_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         if (state.exercises.isEmpty()) {
             AppText(text = stringResource(Res.string.progress_empty), fontSize = 16.sp)
         } else {
@@ -92,7 +90,7 @@ private fun Chip(text: String, isSelected: Boolean, onClick: () -> Unit) {
 @Preview
 @Composable
 private fun Preview() {
-    val state = ProgressUiState(
+    val state = ProgressState(
         exercises = listOf("Bench press", "Overhead press", "Squat"),
         selectedExercise = "Bench press",
         metric = ProgressMetric.TopWeight,
@@ -104,5 +102,5 @@ private fun Preview() {
             ProgressPoint(LocalDate(2026, 12, 1), 62.5),
         ),
     )
-    AppTheme { ProgressPageContent(state, onBack = {}, onExerciseSelected = {}, onMetricSelected = {}) }
+    AppTheme { ProgressSection(state, onExerciseSelected = {}, onMetricSelected = {}) }
 }

@@ -9,6 +9,10 @@ data class EditDayUiState(
     val color: DayColor,
     val exercises: List<ExerciseItem>,
     val form: ExerciseFormState,
+    /** True when the page was opened to set up a new workout. */
+    val isNew: Boolean = false,
+    /** False while a new workout has no name yet: it is not stored, so it cannot have exercises. */
+    val isSaved: Boolean = true,
 )
 
 /** An exercise of the day in the list. */

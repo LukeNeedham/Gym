@@ -1,10 +1,10 @@
 package com.lukeneedham.gym.ui.calendar
 
 import com.lukeneedham.gym.domain.CompletedWorkout
-import com.lukeneedham.gym.domain.DayColor
 import kotlinx.datetime.LocalDate
 
-data class CalendarUiState(
+/** What the [CalendarSection] shows. */
+data class CalendarState(
     val year: Int,
     /** 0 for January. */
     val monthIndex: Int,
@@ -14,12 +14,4 @@ data class CalendarUiState(
     val selectedDate: LocalDate,
     /** The workouts done on the selected day. */
     val selectedWorkouts: List<CompletedWorkout>,
-)
-
-data class CalendarDay(
-    val dayOfMonth: Int,
-    /** The colour of the workout done that day, or null when there was none. */
-    val color: DayColor?,
-    val isToday: Boolean,
-    val isSelected: Boolean,
 )

@@ -114,6 +114,7 @@ fun WorkoutSheet(modifier: Modifier = Modifier, content: @Composable () -> Unit)
                 WorkoutPeek(
                     state = state,
                     isExpanded = isExpanded,
+                    onMenuClick = viewModel::onToggleExercises,
                     modifier = Modifier
                         .height(workoutSheetPeekHeight - handleAreaHeight)
                         .clickable(role = Role.Button) {
@@ -147,6 +148,7 @@ fun WorkoutSheet(modifier: Modifier = Modifier, content: @Composable () -> Unit)
                         onDiscardCancel = viewModel::onDiscardCancel,
                         onDiscardConfirm = viewModel::onDiscardConfirm,
                         onSetDotsAnimated = viewModel::onSetDotsAnimated,
+                        onExerciseClick = viewModel::onJumpToExercise,
                     )
                 }
             }

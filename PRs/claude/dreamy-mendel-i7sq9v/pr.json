@@ -1,0 +1,17 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj24e1RVPEeihvexnjDy",
+  "description": "The workout sheet now has a list of the day's exercises, and the exercises can be done in any order.\n\n- **Header**: the tab shows the name of the day (Push day) and below it \"Exercise X of Y\". The play circle is now a menu icon (three lines) in the colour of the day.\n- **Exercise list**: the menu icon opens the sheet to a list of all the exercises of the day: a tick for those done, a play icon for the one in progress and a circle for those not started. Tapping one jumps to it; the menu icon (or tapping the current exercise) goes back.\n- **Up next** is always the first exercise that is not done, not the one that follows in the plan: with bench press done, jumping to push ups and finishing it brings you back to cable flies. The same rule picks the exercise after one is finished or skipped, and the workout is finished when every exercise is done.\n- Coming back to an exercise that was left half way resumes at its next set. The exercises done are saved with the workout in progress (no database change: it is stored as JSON); a workout saved before this treats the exercises before the current one as done.\n- The small \"day · Exercise X of Y\" line at the top of the exercise is gone, as the tab shows it.\n\nPicks up and deletes the wishlist item `workout-exercise-list`. Unit tests in `WorkoutSheetViewModelTest` cover the order rule, the list and restoring.",
+  "testing": [
+    "Start a workout on a day with at least three exercises: the tab shows the name of the day, with Exercise 1 of N below it, and a menu icon (three lines) on the left",
+    "Tap the menu icon: the sheet opens to a list of the exercises of the day, the first with the in-progress icon and the others with the not-started icon",
+    "Tap the menu icon again: the list closes and the first exercise is shown again",
+    "Tap Skip exercise on the first exercise, then open the list: the first exercise has a tick and the second is in progress",
+    "In the list tap the last exercise: the list closes and that exercise is shown, with Exercise N of N in the tab; the line under the sets says Up next with the first exercise that is not done",
+    "Save all the sets of that exercise: the exercise that comes next is the first one not done (the second), not the one that follows in the plan",
+    "Open the list: the exercises done have a tick, the current one is in progress and the rest are not started",
+    "Do a set of an exercise, open the list, tap another exercise and then tap the first again: it continues at its next set",
+    "Do every exercise in any order: Workout complete is shown",
+    "Do a set, close the app completely and open it again: the workout is where you left it, and the exercises done still have their ticks in the list"
+  ]
+}

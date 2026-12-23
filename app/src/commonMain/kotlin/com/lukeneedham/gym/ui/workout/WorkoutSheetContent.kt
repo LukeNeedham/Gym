@@ -7,12 +7,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -85,6 +82,7 @@ internal fun WorkoutSheetContent(
     onDiscardCancel: () -> Unit,
     onDiscardConfirm: () -> Unit,
     onSetDotsAnimated: () -> Unit,
+    onExerciseClick: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -107,7 +105,9 @@ internal fun WorkoutSheetContent(
                 )
             }
 
-            is WorkoutSheetUiState.Active -> ActiveWorkout(
+            is WorkoutSheetUiState.Active -> if (state.isShowingExercises) {
+                ExerciseList(exercises = state.exercises, onExerciseClick = onExerciseClick)
+            } else ActiveWorkout(
                 state = state,
                 onRepsChange = onRepsChange,
                 onWeightChange = onWeightChange,
@@ -185,14 +185,6 @@ private fun ActiveWorkout(
             delay(dotsDuration + dotsPauseMillis)
             onSetDotsAnimated()
         }
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(12.dp).background(state.color.toColor(colors.day), CircleShape))
-        AppText(
-            text = state.dayName + " · " + stringResource(Res.string.workout_exercise_progress, state.exerciseNumber, state.exerciseCount),
-            fontSize = 14.sp,
-            color = colors.text.secondary,
-        )
     }
     ExerciseHeader(
         exerciseName = state.exerciseName,
@@ -358,6 +350,7 @@ private fun PreviewContent(state: WorkoutSheetUiState) {
                 onDiscardCancel = {},
                 onDiscardConfirm = {},
                 onSetDotsAnimated = {},
+                onExerciseClick = {},
             )
         }
     }
@@ -367,6 +360,21 @@ private fun PreviewContent(state: WorkoutSheetUiState) {
 @Composable
 private fun Preview() {
     PreviewContent(previewActive)
+}
+
+@Preview
+@Composable
+private fun PreviewExercises() {
+    PreviewContent(
+        previewActive.copy(
+            isShowingExercises = true,
+            exercises = listOf(
+                ExerciseListItem("Bench press", ExerciseListItem.Status.Done),
+                ExerciseListItem("Cable flies", ExerciseListItem.Status.NotStarted),
+                ExerciseListItem("Overhead press", ExerciseListItem.Status.Current),
+            ),
+        ),
+    )
 }
 
 @Preview

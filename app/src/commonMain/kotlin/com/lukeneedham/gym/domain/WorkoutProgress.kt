@@ -20,4 +20,9 @@ data class WorkoutProgress(
     /** The set of that exercise that is being done, counted from 1. */
     val setNumber: Int,
     val sets: List<CompletedSet>,
+    /**
+     * The ids of the exercises that are finished (or skipped). The exercises can be done in any order, so this is not the same as the
+     * ones before [exerciseIndex]. A workout saved before it existed has none, and the exercises before [exerciseIndex] count as done.
+     */
+    val completedExerciseIds: List<Long> = emptyList(),
 )

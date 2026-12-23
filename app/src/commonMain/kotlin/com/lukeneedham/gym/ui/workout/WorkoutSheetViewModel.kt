@@ -68,7 +68,12 @@ class WorkoutSheetViewModel(
             return
         }
         day = loaded
-        progress = saved
+        // A workout saved before the exercises could be done in any order: those before the current one were done
+        progress = if (saved.completedExerciseIds.isEmpty() && saved.exerciseIndex > 0) {
+            saved.copy(completedExerciseIds = loaded.exercises.take(saved.exerciseIndex).map { it.id })
+        } else {
+            saved
+        }
         if (saved.exerciseIndex >= loaded.exercises.size) {
             finish()
         } else {
@@ -123,6 +128,7 @@ class WorkoutSheetViewModel(
         val exercise = loaded.exercises[current.exerciseIndex]
         // A set that was done in this workout wins over the plan: the weight is rarely changed between sets
         val previous = current.sets.lastOrNull { it.exerciseName == exercise.name }
+        val upNext = loaded.exercises.firstOrNull { it.id != exercise.id && it.id !in current.completedExerciseIds }
         val weight = if (previous != null) previous.weight else repository.lastWeight(exercise.name) ?: exercise.baselineWeight
         _uiState.value = WorkoutSheetUiState.Active(
             dayName = loaded.name,
@@ -133,12 +139,52 @@ class WorkoutSheetViewModel(
             setNumber = current.setNumber,
             setCount = exercise.sets,
             targetReps = exercise.reps,
-            nextExerciseName = loaded.exercises.getOrNull(current.exerciseIndex + 1)?.name,
+            nextExerciseName = upNext?.name,
             repsInput = (previous?.reps ?: exercise.reps).toString(),
             weightInput = weight?.let(::formatWeight).orEmpty(),
             setsDone = current.sets.size,
             instructions = exercise.instructions,
+            exercises = loaded.exercises.mapIndexed { index, planned ->
+                val status = when {
+                    index == current.exerciseIndex -> ExerciseListItem.Status.Current
+                    planned.id in current.completedExerciseIds -> ExerciseListItem.Status.Done
+                    else -> ExerciseListItem.Status.NotStarted
+                }
+                ExerciseListItem(name = planned.name, status = status)
+            },
         )
+    }
+
+    /** The menu icon of the sheet: shows the list of the exercises of the day (opening the sheet), or goes back to the exercise. */
+    fun onToggleExercises() {
+        val state = _uiState.value as? WorkoutSheetUiState.Active ?: return
+        if (state.isCompleting) return
+        val show = !(state.isShowingExercises && _isExpanded.value)
+        updateActive { it.copy(isShowingExercises = show) }
+        if (show) _isExpanded.value = true
+    }
+
+    /** Jumps to an exercise of the list, in any order: the one that is up next is still the first that is not done. */
+    fun onJumpToExercise(index: Int) {
+        val state = _uiState.value as? WorkoutSheetUiState.Active ?: return
+        val loaded = day ?: return
+        val current = progress ?: return
+        if (state.isCompleting || index !in loaded.exercises.indices) return
+        if (index == current.exerciseIndex) {
+            updateActive { it.copy(isShowingExercises = false) }
+            return
+        }
+        val next = current.copy(exerciseIndex = index, setNumber = setNumberToResume(loaded, current, index))
+        progress = next
+        persist()
+        viewModelScope.launch { showExercise() }
+    }
+
+    /** The set to do next of an exercise: after the ones that were done before leaving it, or the first if it was all done. */
+    private fun setNumberToResume(loaded: WorkoutDay, current: WorkoutProgress, index: Int): Int {
+        val exercise = loaded.exercises[index]
+        val done = current.sets.count { it.exerciseName == exercise.name }
+        return if (done >= exercise.sets) 1 else done + 1
     }
 
     fun onRepsChange(reps: String) {
@@ -255,12 +301,19 @@ class WorkoutSheetViewModel(
     private fun nextExercise() {
         val loaded = day ?: return
         val current = progress ?: return
-        val next = current.copy(exerciseIndex = current.exerciseIndex + 1, setNumber = 1)
-        progress = next
-        if (next.exerciseIndex >= loaded.exercises.size) {
+        val doneIds = (current.completedExerciseIds + loaded.exercises[current.exerciseIndex].id).distinct()
+        // The next exercise is the first one that is not done, which is not always the one that follows in the plan
+        val nextIndex = loaded.exercises.indexOfFirst { it.id !in doneIds }
+        if (nextIndex < 0) {
+            progress = current.copy(completedExerciseIds = doneIds)
             finish()
             return
         }
+        progress = current.copy(
+            completedExerciseIds = doneIds,
+            exerciseIndex = nextIndex,
+            setNumber = setNumberToResume(loaded, current, nextIndex),
+        )
         persist()
         // The page stays as it is while the next exercise is read, so that it can slide out
         viewModelScope.launch { showExercise() }

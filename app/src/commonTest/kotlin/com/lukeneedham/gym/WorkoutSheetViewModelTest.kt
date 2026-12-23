@@ -5,6 +5,7 @@ import com.lukeneedham.gym.domain.DayColor
 import com.lukeneedham.gym.domain.PlannedExercise
 import com.lukeneedham.gym.domain.WorkoutDay
 import com.lukeneedham.gym.domain.WorkoutProgress
+import com.lukeneedham.gym.ui.workout.ExerciseListItem
 import com.lukeneedham.gym.ui.workout.WorkoutSheetUiState
 import com.lukeneedham.gym.ui.workout.WorkoutSheetViewModel
 import kotlin.test.AfterTest
@@ -275,5 +276,126 @@ class WorkoutSheetViewModelTest {
         assertIs<WorkoutSheetUiState.Idle>(viewModel.uiState.value)
         assertNull(active.stored)
         assertEquals(emptyList(), repository.workouts.value)
+    }
+
+    private val threeExerciseDay = pushDay.copy(
+        exercises = listOf(
+            PlannedExercise(id = 1, dayId = 1, name = "Bench press", sets = 1, reps = 8, baselineWeight = 60.0),
+            PlannedExercise(id = 2, dayId = 1, name = "Cable flies", sets = 1, reps = 12, baselineWeight = null),
+            PlannedExercise(id = 3, dayId = 1, name = "Push ups", sets = 1, reps = 15, baselineWeight = null),
+        ),
+    )
+
+    private fun startedWithThree(active: FakeActiveWorkoutRepository = FakeActiveWorkoutRepository()) =
+        started(FakeGymRepository(listOf(threeExerciseDay)), active)
+
+    private fun WorkoutSheetViewModel.active(): WorkoutSheetUiState.Active {
+        val state = uiState.value
+        assertIs<WorkoutSheetUiState.Active>(state)
+        return state
+    }
+
+    @Test
+    fun theExercisesOfTheDayAreListedWithWhereTheyStand() {
+        val viewModel = startedWithThree()
+        viewModel.onSkipExercise()
+        assertEquals(
+            listOf(
+                ExerciseListItem("Bench press", ExerciseListItem.Status.Done),
+                ExerciseListItem("Cable flies", ExerciseListItem.Status.Current),
+                ExerciseListItem("Push ups", ExerciseListItem.Status.NotStarted),
+            ),
+            viewModel.active().exercises,
+        )
+    }
+
+    @Test
+    fun jumpingToAnExerciseShowsItAndKeepsTheFirstNotDoneAsUpNext() {
+        val viewModel = startedWithThree()
+        viewModel.onJumpToExercise(2)
+        val state = viewModel.active()
+        assertEquals("Push ups", state.exerciseName)
+        assertEquals(3, state.exerciseNumber)
+        // Bench press is not done, so it is up next, and not the exercise that follows in the plan
+        assertEquals("Bench press", state.nextExerciseName)
+        assertFalse(state.isShowingExercises)
+    }
+
+    @Test
+    fun afterFinishingAJumpedToExerciseTheFirstNotDoneComesNext() {
+        val viewModel = startedWithThree()
+        viewModel.onSkipExercise() // bench press done, cable flies is current
+        viewModel.onJumpToExercise(2) // cable machine is busy: push ups first
+        assertEquals("Cable flies", viewModel.active().nextExerciseName)
+
+        viewModel.onSaveSet()
+        viewModel.onSetDotsAnimated()
+
+        val state = viewModel.active()
+        assertEquals("Cable flies", state.exerciseName)
+        assertEquals(
+            listOf(ExerciseListItem.Status.Done, ExerciseListItem.Status.Current, ExerciseListItem.Status.Done),
+            state.exercises.map { it.status },
+        )
+    }
+
+    @Test
+    fun theWorkoutFinishesWhenEveryExerciseIsDoneInAnyOrder() {
+        val viewModel = startedWithThree()
+        viewModel.onJumpToExercise(2)
+        viewModel.onSkipExercise()
+        viewModel.onSkipExercise() // bench press
+        assertEquals("Cable flies", viewModel.active().exerciseName)
+        viewModel.onSkipExercise()
+        assertIs<WorkoutSheetUiState.Finished>(viewModel.uiState.value)
+    }
+
+    @Test
+    fun comingBackToAnExerciseResumesAtItsNextSet() {
+        val viewModel = started()
+        viewModel.onSaveSet() // set 1 of 2 of bench press
+        viewModel.onJumpToExercise(1)
+        viewModel.onJumpToExercise(0)
+        assertEquals(2, viewModel.active().setNumber)
+    }
+
+    @Test
+    fun theExerciseListOpensTheSheetAndTheMenuClosesIt() {
+        val viewModel = startedWithThree()
+        viewModel.onToggleExercises()
+        assertTrue(viewModel.active().isShowingExercises)
+        assertTrue(viewModel.isExpanded.value)
+        viewModel.onToggleExercises()
+        assertFalse(viewModel.active().isShowingExercises)
+    }
+
+    @Test
+    fun theExercisesThatAreDoneAreSavedWithTheWorkout() {
+        val active = FakeActiveWorkoutRepository()
+        val viewModel = startedWithThree(active)
+        viewModel.onJumpToExercise(1)
+        viewModel.onSkipExercise()
+        assertEquals(listOf(2L), active.stored?.completedExerciseIds)
+        assertEquals(0, active.stored?.exerciseIndex)
+    }
+
+    @Test
+    fun aWorkoutSavedBeforeTheListCountsTheEarlierExercisesAsDone() {
+        val active = FakeActiveWorkoutRepository(
+            WorkoutProgress(
+                dayId = 1,
+                dayName = "Push day",
+                color = DayColor.Red,
+                date = today,
+                exerciseIndex = 1,
+                setNumber = 1,
+                sets = emptyList(),
+            ),
+        )
+        val viewModel = viewModel(FakeGymRepository(listOf(threeExerciseDay)), active)
+        assertEquals(
+            listOf(ExerciseListItem.Status.Done, ExerciseListItem.Status.Current, ExerciseListItem.Status.NotStarted),
+            viewModel.active().exercises.map { it.status },
+        )
     }
 }

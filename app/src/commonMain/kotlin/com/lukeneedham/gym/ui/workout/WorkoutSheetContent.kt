@@ -36,7 +36,6 @@ import com.lukeneedham.gym.generated.resources.workout_pick_empty
 import com.lukeneedham.gym.generated.resources.workout_pick_title
 import com.lukeneedham.gym.generated.resources.workout_reps_label
 import com.lukeneedham.gym.generated.resources.workout_save_set
-import com.lukeneedham.gym.generated.resources.workout_set_progress
 import com.lukeneedham.gym.generated.resources.workout_skip_exercise
 import com.lukeneedham.gym.generated.resources.workout_target
 import com.lukeneedham.gym.generated.resources.workout_up_next
@@ -187,11 +186,7 @@ private fun ActiveWorkout(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        AppText(
-            text = stringResource(Res.string.workout_set_progress, state.setNumber, state.setCount),
-            fontSize = 22.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
+        SetDots(setNumber = state.setNumber, setCount = state.setCount, color = state.color.toColor(colors.day))
         AppText(
             text = stringResource(Res.string.workout_target, state.targetReps),
             fontSize = 14.sp,

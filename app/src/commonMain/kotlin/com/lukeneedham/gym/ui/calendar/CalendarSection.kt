@@ -226,10 +226,11 @@ private fun SetCard(set: CompletedSet, modifier: Modifier) {
     }
 }
 
-@Preview
-@Composable
-private fun Preview() {
-    val state = CalendarState(
+/** Builds the states of the previews, which differ only in the workouts done on the selected day. */
+private object PreviewStates {
+    private val date = LocalDate(2026, 12, 16)
+
+    fun withWorkouts(workouts: List<CompletedWorkout>): CalendarState = CalendarState(
         year = 2026,
         monthIndex = 11,
         leadingBlanks = 1,
@@ -245,27 +246,108 @@ private fun Preview() {
                 isSelected = day == 16,
             )
         },
-        selectedDate = LocalDate(2026, 12, 16),
-        selectedWorkouts = listOf(
-            CompletedWorkout(
-                id = 1,
-                dayName = "Push",
-                color = DayColor.Red,
-                date = LocalDate(2026, 12, 16),
-                sets = listOf(
-                    CompletedSet("Bench press", 1, 8, 60.0),
-                    CompletedSet("Bench press", 2, 8, 60.0),
-                    CompletedSet("Bench press", 3, 6, 62.5),
-                    CompletedSet("Push ups", 1, 15, null),
-                    CompletedSet("Push ups", 2, 12, null),
-                ),
-            ),
-        ),
-        selection = CalendarSelection(month = LocalDate(2026, 12, 1), selected = LocalDate(2026, 12, 16)),
+        selectedDate = date,
+        selectedWorkouts = workouts,
+        selection = CalendarSelection(month = LocalDate(2026, 12, 1), selected = date),
         canGoPrevious = true,
         canGoNext = false,
     )
+
+    fun workout(id: Long, dayName: String, color: DayColor, setsPerExercise: List<Pair<String, Int>>): CompletedWorkout =
+        CompletedWorkout(
+            id = id,
+            dayName = dayName,
+            color = color,
+            date = date,
+            sets = setsPerExercise.flatMap { (exercise, count) ->
+                (1..count).map { number -> CompletedSet(exercise, number, reps = 12 - number, weight = 20.0 + 2.5 * number) }
+            },
+        )
+}
+
+@Composable
+private fun PreviewSection(workouts: List<CompletedWorkout>) {
     AppTheme {
-        CalendarSection(state, onPreviousMonth = {}, onNextMonth = {}, onDayClick = {}, onDeleteWorkout = {})
+        CalendarSection(
+            PreviewStates.withWorkouts(workouts),
+            onPreviousMonth = {},
+            onNextMonth = {},
+            onDayClick = {},
+            onDeleteWorkout = {},
+        )
     }
+}
+
+@Preview
+@Composable
+private fun Preview() {
+    val workout = CompletedWorkout(
+        id = 1,
+        dayName = "Push",
+        color = DayColor.Red,
+        date = LocalDate(2026, 12, 16),
+        sets = listOf(
+            CompletedSet("Bench press", 1, 8, 60.0),
+            CompletedSet("Bench press", 2, 8, 60.0),
+            CompletedSet("Bench press", 3, 6, 62.5),
+            CompletedSet("Push ups", 1, 15, null),
+            CompletedSet("Push ups", 2, 12, null),
+        ),
+    )
+    PreviewSection(listOf(workout))
+}
+
+@Preview
+@Composable
+private fun PreviewNoWorkouts() {
+    PreviewSection(emptyList())
+}
+
+@Preview
+@Composable
+private fun PreviewSameSetsEverywhere() {
+    val exercises = listOf("Bench Press", "Incline Bench Press", "Cross Chest Cable Fly", "Lateral Plate Raise")
+    PreviewSection(listOf(PreviewStates.workout(1, "Push Day", DayColor.Red, exercises.map { it to 3 })))
+}
+
+@Preview
+@Composable
+private fun PreviewDifferentSetCounts() {
+    PreviewSection(
+        listOf(
+            PreviewStates.workout(
+                1,
+                "Pull Day",
+                DayColor.Blue,
+                listOf("Deadlift" to 1, "Pull Ups" to 2, "Barbell Row" to 3, "Face Pull" to 4, "Bicep Curl" to 5),
+            ),
+        ),
+    )
+}
+
+@Preview
+@Composable
+private fun PreviewManySets() {
+    PreviewSection(
+        listOf(
+            PreviewStates.workout(1, "Endurance", DayColor.Red, listOf("Overhead Plate Extension" to 8, "Squat" to 6)),
+        ),
+    )
+}
+
+@Preview
+@Composable
+private fun PreviewSingleSets() {
+    PreviewSection(listOf(PreviewStates.workout(1, "Quick", DayColor.Blue, listOf("Bench Press" to 1, "Squat" to 1))))
+}
+
+@Preview
+@Composable
+private fun PreviewTwoWorkouts() {
+    PreviewSection(
+        listOf(
+            PreviewStates.workout(1, "Push Day", DayColor.Red, listOf("Bench Press" to 3, "Tricep Rope Pushdown" to 4)),
+            PreviewStates.workout(2, "Legs", DayColor.Blue, listOf("Squat" to 5, "Leg Curl" to 2)),
+        ),
+    )
 }

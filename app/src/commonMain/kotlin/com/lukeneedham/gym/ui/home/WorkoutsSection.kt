@@ -46,3 +46,25 @@ private fun Preview() {
         )
     }
 }
+
+@Preview
+@Composable
+private fun PreviewEmpty() {
+    AppTheme { WorkoutsSection(workouts = emptyList(), onOpenWorkout = {}, onNewWorkout = {}) }
+}
+
+@Preview
+@Composable
+private fun PreviewSeveral() {
+    AppTheme {
+        WorkoutsSection(
+            workouts = listOf(
+                DaySummary(id = 1, name = "Push Day", color = DayColor.Red, exerciseCount = 6),
+                DaySummary(id = 2, name = "Pull Day", color = DayColor.Blue, exerciseCount = 5),
+                DaySummary(id = 3, name = "Legs", color = DayColor.Red, exerciseCount = 1),
+            ),
+            onOpenWorkout = {},
+            onNewWorkout = {},
+        )
+    }
+}

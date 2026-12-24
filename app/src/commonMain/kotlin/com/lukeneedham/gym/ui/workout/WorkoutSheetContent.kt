@@ -63,7 +63,7 @@ import com.lukeneedham.gym.ui.theme.WorkoutColorTheme
 import com.lukeneedham.gym.ui.theme.toColor
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** A short rest after the last dot has filled, to see it. */
 private const val dotsPauseMillis = 150L

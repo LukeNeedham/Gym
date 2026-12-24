@@ -43,7 +43,7 @@ import com.lukeneedham.gym.ui.components.AppText
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.WorkoutColorTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 private val ringWidth = 3.dp
 private const val ringAnimationMillis = 300

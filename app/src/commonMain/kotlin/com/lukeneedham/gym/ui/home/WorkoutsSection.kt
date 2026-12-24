@@ -16,7 +16,7 @@ import com.lukeneedham.gym.ui.components.DayCard
 import com.lukeneedham.gym.ui.components.DaySummary
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** The workouts of the plan, each opening its setup, and the way to add one. */
 @Composable

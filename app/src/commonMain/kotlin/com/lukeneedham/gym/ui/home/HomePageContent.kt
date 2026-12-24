@@ -35,7 +35,7 @@ import com.lukeneedham.gym.ui.theme.AppTheme
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** Where each part is in the list of the page, for the buttons that jump to it. */
 private const val tabsIndex = 1

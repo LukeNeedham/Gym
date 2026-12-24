@@ -47,7 +47,7 @@ import com.lukeneedham.gym.ui.theme.toColor
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** The history: a month with the workouts that were done, and those of the selected day. */
 @Composable

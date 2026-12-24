@@ -17,7 +17,7 @@ import com.lukeneedham.gym.generated.resources.Res
 import com.lukeneedham.gym.generated.resources.back
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * The top app bar of a page: the way back as an arrow (none for the first page), the title and the icon [actions] on the right.

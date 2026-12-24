@@ -20,7 +20,7 @@ import com.lukeneedham.gym.generated.resources.instructions_new_label
 import com.lukeneedham.gym.generated.resources.instructions_title
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * The list of instructions of an exercise (the angle of the bench, the form, the height of the cable): every one can be changed or

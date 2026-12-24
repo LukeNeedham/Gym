@@ -1,7 +1,7 @@
 {
   "type": "llm",
   "session": "https://claude.ai/code/session_011Hqj25gbyFVycjvikdpnBv",
-  "description": "In the history calendar, the set cards of each exercise now share the whole remaining width of their row equally (three sets take a third each, five take a fifth each), while the exercise name column keeps its fixed width. The History (calendar) section now has previews for no workouts, equal set counts, different set counts, many sets, single sets and two workouts on one date, and the Workouts section has previews for none and several.",
+  "description": "In the history calendar, the set cards of each exercise now share the whole remaining width of their row equally (three sets take a third each, five take a fifth each), while the exercise name column keeps its fixed width. The History (calendar) section now has previews for no workouts, equal set counts, different set counts, many sets, single sets and two workouts on one date, and the Workouts section has previews for none and several. Every `@Preview` in `commonMain` now uses the `androidx.compose.ui.tooling.preview.Preview` annotation: the deprecated JetBrains one is not found by the preview render in CI, so none of those previews were rendered or compared with `main` before.",
   "testing": [
     "Open History and select a date with a completed workout.",
     "Check that each exercise name column is the same width and the set cards fill the rest of the row up to the edge of the workout card.",

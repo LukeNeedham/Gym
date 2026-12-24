@@ -16,7 +16,7 @@ import com.lukeneedham.gym.generated.resources.instructions_empty
 import com.lukeneedham.gym.generated.resources.instructions_title
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** The written instructions of an exercise, as they are read during the workout. The edit icon opens the [InstructionsEditor]. */
 @Composable

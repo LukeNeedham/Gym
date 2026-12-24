@@ -8,7 +8,7 @@ import com.lukeneedham.gym.generated.resources.home_new_workout_subtitle
 import com.lukeneedham.gym.ui.components.WorkoutCard
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** The last entry of the workouts: looks like them, in grey, and sets up a new one. */
 @Composable

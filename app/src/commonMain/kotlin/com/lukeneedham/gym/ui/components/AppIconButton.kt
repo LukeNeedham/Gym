@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -28,13 +29,15 @@ fun AppIconButton(
     modifier: Modifier = Modifier,
     tint: Color = AppTheme.current.colors.text.primary,
     background: Color = Color.Transparent,
+    enabled: Boolean = true,
 ) {
     Box(
         modifier = modifier
             .size(48.dp)
+            .alpha(if (enabled) 1f else 0.4f)
             .clip(CircleShape)
             .background(background)
-            .clickable(role = Role.Button, onClick = onClick),
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         AppIcon(icon = icon, contentDescription = contentDescription, tint = tint)

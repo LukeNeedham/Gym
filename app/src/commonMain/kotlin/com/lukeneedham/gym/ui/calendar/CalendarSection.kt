@@ -6,10 +6,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -30,13 +34,15 @@ import com.lukeneedham.gym.generated.resources.calendar_next_month
 import com.lukeneedham.gym.generated.resources.calendar_no_workouts
 import com.lukeneedham.gym.generated.resources.calendar_previous_month
 import com.lukeneedham.gym.generated.resources.calendar_selected_date
+import com.lukeneedham.gym.generated.resources.calendar_set_reps
+import com.lukeneedham.gym.generated.resources.calendar_set_weight
 import com.lukeneedham.gym.generated.resources.calendar_title
 import com.lukeneedham.gym.generated.resources.month_names
-import com.lukeneedham.gym.generated.resources.set_line
-import com.lukeneedham.gym.generated.resources.set_line_weight
 import com.lukeneedham.gym.generated.resources.weekday_letters
 import com.lukeneedham.gym.ui.components.AppButton
 import com.lukeneedham.gym.ui.components.AppButtonStyle
+import com.lukeneedham.gym.ui.components.AppIconButton
+import com.lukeneedham.gym.ui.components.AppIcons
 import com.lukeneedham.gym.ui.components.AppText
 import com.lukeneedham.gym.ui.format.formatWeight
 import com.lukeneedham.gym.ui.theme.AppTheme
@@ -58,12 +64,14 @@ fun CalendarSection(
 ) {
     val monthNames = stringArrayResource(Res.array.month_names)
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        AppText(text = stringResource(Res.string.calendar_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        AppText(text = stringResource(Res.string.calendar_title), fontSize = 27.sp, fontWeight = FontWeight.SemiBold)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppButton(
-                text = stringResource(Res.string.calendar_previous_month),
+            AppIconButton(
+                icon = AppIcons.chevronLeft,
+                contentDescription = stringResource(Res.string.calendar_previous_month),
                 onClick = onPreviousMonth,
-                style = AppButtonStyle.Secondary,
+                modifier = Modifier.border(1.dp, AppTheme.current.colors.arrowRing, CircleShape),
+                enabled = state.canGoPrevious,
             )
             AppText(
                 text = "${monthNames[state.monthIndex]} ${state.year}",
@@ -72,10 +80,12 @@ fun CalendarSection(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f),
             )
-            AppButton(
-                text = stringResource(Res.string.calendar_next_month),
+            AppIconButton(
+                icon = AppIcons.chevronRight,
+                contentDescription = stringResource(Res.string.calendar_next_month),
                 onClick = onNextMonth,
-                style = AppButtonStyle.Secondary,
+                modifier = Modifier.border(1.dp, AppTheme.current.colors.arrowRing, CircleShape),
+                enabled = state.canGoNext,
             )
         }
         MonthGrid(state = state, onDayClick = onDayClick)
@@ -173,12 +183,9 @@ private fun WorkoutDetails(workout: CompletedWorkout, onDelete: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         AppText(text = workout.dayName, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        // The sets of each exercise together, in the order the exercises were done
+        // A row for each exercise, in the order they were done, with a card for each of its sets
         workout.sets.groupBy { it.exerciseName }.forEach { (exerciseName, sets) ->
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                AppText(text = exerciseName, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                sets.forEach { set -> AppText(text = setLine(set), fontSize = 14.sp) }
-            }
+            ExerciseSets(exerciseName = exerciseName, sets = sets)
         }
         AppButton(
             text = stringResource(Res.string.calendar_delete_workout),
@@ -189,13 +196,44 @@ private fun WorkoutDetails(workout: CompletedWorkout, onDelete: () -> Unit) {
     }
 }
 
+/** One row of the table of a workout: the name of the exercise, then its sets in order, wrapping when they do not fit. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun setLine(set: CompletedSet): String =
-    if (set.weight == null) {
-        stringResource(Res.string.set_line, set.setNumber, set.reps)
-    } else {
-        stringResource(Res.string.set_line_weight, set.setNumber, set.reps, formatWeight(set.weight))
+private fun ExerciseSets(exerciseName: String, sets: List<CompletedSet>) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        AppText(text = exerciseName, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(96.dp))
+        FlowRow(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            sets.forEach { set -> SetCard(set) }
+        }
     }
+}
+
+@Composable
+private fun SetCard(set: CompletedSet) {
+    val colors = AppTheme.current.colors
+    val shape = RoundedCornerShape(8.dp)
+    Column(
+        modifier = Modifier
+            .widthIn(min = 64.dp)
+            .background(colors.background, shape)
+            .border(1.dp, colors.border, shape)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        AppText(text = stringResource(Res.string.calendar_set_reps, set.reps), fontSize = 14.sp)
+        if (set.weight != null) {
+            AppText(
+                text = stringResource(Res.string.calendar_set_weight, formatWeight(set.weight)),
+                fontSize = 13.sp,
+                color = colors.text.secondary,
+            )
+        }
+    }
+}
 
 @Preview
 @Composable
@@ -226,9 +264,15 @@ private fun Preview() {
                 sets = listOf(
                     CompletedSet("Bench press", 1, 8, 60.0),
                     CompletedSet("Bench press", 2, 8, 60.0),
+                    CompletedSet("Bench press", 3, 6, 62.5),
+                    CompletedSet("Push ups", 1, 15, null),
+                    CompletedSet("Push ups", 2, 12, null),
                 ),
             ),
         ),
+        selection = CalendarSelection(month = LocalDate(2026, 12, 1), selected = LocalDate(2026, 12, 16)),
+        canGoPrevious = true,
+        canGoNext = false,
     )
     AppTheme {
         CalendarSection(state, onPreviousMonth = {}, onNextMonth = {}, onDayClick = {}, onDeleteWorkout = {})

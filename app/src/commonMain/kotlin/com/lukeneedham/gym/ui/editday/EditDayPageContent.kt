@@ -40,6 +40,8 @@ import com.lukeneedham.gym.generated.resources.exercise_summary
 import com.lukeneedham.gym.generated.resources.exercise_summary_weight
 import com.lukeneedham.gym.ui.components.AppButton
 import com.lukeneedham.gym.ui.components.AppButtonStyle
+import com.lukeneedham.gym.ui.components.AppIconButton
+import com.lukeneedham.gym.ui.components.AppIcons
 import com.lukeneedham.gym.ui.components.AppText
 import com.lukeneedham.gym.ui.components.AppTextField
 import com.lukeneedham.gym.ui.components.InstructionsEditor
@@ -151,12 +153,17 @@ private fun ExerciseRow(exercise: ExerciseItem, onEdit: () -> Unit, onDelete: ()
             AppText(text = exercise.name, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
             AppText(text = summary, fontSize = 14.sp)
         }
-        AppButton(
-            text = stringResource(Res.string.edit),
+        AppIconButton(
+            icon = AppIcons.edit,
+            contentDescription = stringResource(Res.string.edit),
             onClick = onEdit,
-            style = AppButtonStyle.Secondary,
         )
-        AppButton(text = stringResource(Res.string.delete), onClick = onDelete, style = AppButtonStyle.Danger)
+        AppIconButton(
+            icon = AppIcons.delete,
+            contentDescription = stringResource(Res.string.delete),
+            onClick = onDelete,
+            tint = colors.status.failed,
+        )
     }
 }
 

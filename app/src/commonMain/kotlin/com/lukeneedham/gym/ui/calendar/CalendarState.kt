@@ -14,4 +14,10 @@ data class CalendarState(
     val selectedDate: LocalDate,
     /** The workouts done on the selected day. */
     val selectedWorkouts: List<CompletedWorkout>,
+    /** What is shown, which is where the next move or day starts from. */
+    val selection: CalendarSelection,
+    /** False on the month of the first workout that was done. */
+    val canGoPrevious: Boolean,
+    /** False on the current month. */
+    val canGoNext: Boolean,
 )

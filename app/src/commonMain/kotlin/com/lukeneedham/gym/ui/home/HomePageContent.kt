@@ -4,12 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -19,18 +17,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.lukeneedham.gym.domain.DayColor
 import com.lukeneedham.gym.generated.resources.Res
 import com.lukeneedham.gym.generated.resources.home_settings
-import com.lukeneedham.gym.generated.resources.home_start_hint
 import com.lukeneedham.gym.generated.resources.home_title
 import com.lukeneedham.gym.ui.calendar.CalendarSection
 import com.lukeneedham.gym.ui.calendar.CalendarSelection
 import com.lukeneedham.gym.ui.calendar.CalendarStateBuilder
 import com.lukeneedham.gym.ui.components.AppIconButton
 import com.lukeneedham.gym.ui.components.AppIcons
-import com.lukeneedham.gym.ui.components.AppText
 import com.lukeneedham.gym.ui.components.DaySummary
 import com.lukeneedham.gym.ui.components.PageHeader
 import com.lukeneedham.gym.ui.progress.ProgressMetric
@@ -43,10 +38,16 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 /** Where each part is in the list of the page, for the buttons that jump to it. */
-private const val tabsIndex = 2
-private const val workoutsIndex = 3
-private const val progressIndex = 4
-private const val historyIndex = 5
+private const val tabsIndex = 1
+private const val workoutsIndex = 2
+private const val progressIndex = 3
+private const val historyIndex = 4
+
+/** The space between two items of the page's list. */
+private val itemGap = 16.dp
+
+/** The space from the bottom of a section to the top of the next one, and under the last one. */
+private val sectionGap = 70.dp
 
 /**
  * All of the page's UI: one list with the workouts, the progress and the history. `internal`: the screenshots of the app use it too.
@@ -78,8 +79,8 @@ internal fun HomePageContent(
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize().background(colors.background).safeDrawingPadding(),
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        contentPadding = PaddingValues(start = 12.dp, top = 8.dp, end = 12.dp, bottom = sectionGap),
+        verticalArrangement = Arrangement.spacedBy(itemGap),
     ) {
         item {
             PageHeader(
@@ -93,17 +94,6 @@ internal fun HomePageContent(
                 },
             )
         }
-        item {
-            AppText(
-                text = stringResource(Res.string.home_start_hint),
-                fontSize = 16.sp,
-                color = colors.text.secondary,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(colors.accent.container, RoundedCornerShape(24.dp))
-                    .padding(20.dp),
-            )
-        }
         stickyHeader(key = tabsIndex) {
             SectionTabs(
                 onWorkouts = { jumpTo(workoutsIndex) },
@@ -112,11 +102,22 @@ internal fun HomePageContent(
                 modifier = Modifier.onSizeChanged { tabsHeight = it.height },
             )
         }
+        // The gap is under a section and not over the next one, so that jumping to a section puts its title right under the buttons
         item {
-            WorkoutsSection(workouts = state.days, onOpenWorkout = onOpenWorkout, onNewWorkout = onNewWorkout)
+            WorkoutsSection(
+                workouts = state.days,
+                onOpenWorkout = onOpenWorkout,
+                onNewWorkout = onNewWorkout,
+                modifier = Modifier.padding(bottom = sectionGap - itemGap),
+            )
         }
         item {
-            ProgressSection(state = state.progress, onExerciseSelected = onExerciseSelected, onMetricSelected = onMetricSelected)
+            ProgressSection(
+                state = state.progress,
+                onExerciseSelected = onExerciseSelected,
+                onMetricSelected = onMetricSelected,
+                modifier = Modifier.padding(bottom = sectionGap - itemGap),
+            )
         }
         item {
             CalendarSection(

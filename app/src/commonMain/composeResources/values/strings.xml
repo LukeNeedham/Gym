@@ -5,11 +5,11 @@
     <string name="cancel">Cancel</string>
     <string name="edit">Edit</string>
     <string name="day_exercise_count">%1$d exercises</string>
-    <string name="set_line">Set %1$d: %2$d reps</string>
-    <string name="set_line_weight">Set %1$d: %2$d reps @ %3$s kg</string>
+    <string name="calendar_set_reps">%1$d reps</string>
+    <string name="calendar_set_weight">%1$s kg</string>
 
     <string name="instructions_title">Instructions</string>
-    <string name="instructions_empty">Nothing noted yet: the angle of the bench, how to hold the bar, the height of the cable.</string>
+    <string name="instructions_empty">None</string>
     <string name="instructions_item_label">Instruction %1$d</string>
     <string name="instructions_new_label">New instruction</string>
     <string name="instructions_add">Add instruction</string>
@@ -19,7 +19,6 @@
     <string name="settings_title">Settings</string>
 
     <string name="home_title">Gym</string>
-    <string name="home_start_hint">Ready to train? Tap the bar at the bottom to start a workout, and you can leave it any time without losing a set.</string>
     <string name="home_days_title">Your workouts</string>
     <string name="home_history">History</string>
     <string name="home_progress">Progress</string>
@@ -122,7 +121,6 @@
 
     <string name="progress_title">Progress</string>
     <string name="progress_empty">Finish a workout and your charts will show up here.</string>
-    <string name="progress_exercise_label">Exercise</string>
     <string name="progress_metric_weight">Top weight (kg)</string>
     <string name="progress_metric_reps">Total reps</string>
     <string name="progress_date">%1$d/%2$d</string>

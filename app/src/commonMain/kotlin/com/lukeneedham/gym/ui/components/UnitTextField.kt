@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -14,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -23,7 +25,12 @@ import androidx.compose.ui.unit.sp
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
-/** A one line number field with its [unit] written right after it. It takes the width it is given, the unit included. */
+/** The width of the box, in ems of the typed text: room for four of the widest digits. */
+private const val boxEms = 4
+
+private val textSize = 18.sp
+
+/** A one line number field of a fixed width, with its [unit] written right after it. */
 @Composable
 fun UnitTextField(
     value: String,
@@ -35,6 +42,7 @@ fun UnitTextField(
     val theme = AppTheme.current
     val colors = theme.colors
     val shape = RoundedCornerShape(16.dp)
+    val boxWidth = with(LocalDensity.current) { (textSize * boxEms).toDp() }
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -44,11 +52,11 @@ fun UnitTextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            textStyle = TextStyle(color = colors.text.primary, fontFamily = theme.typefaces.body, fontSize = 18.sp),
+            textStyle = TextStyle(color = colors.text.primary, fontFamily = theme.typefaces.body, fontSize = textSize),
             cursorBrush = SolidColor(colors.text.primary),
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             modifier = Modifier
-                .weight(1f)
+                .width(boxWidth)
                 .background(colors.background, shape)
                 .border(1.dp, colors.border, shape)
                 .semantics { contentDescription = unit },

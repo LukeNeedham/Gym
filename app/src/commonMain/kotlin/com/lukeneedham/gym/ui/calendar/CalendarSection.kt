@@ -6,14 +6,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -196,29 +193,23 @@ private fun WorkoutDetails(workout: CompletedWorkout, onDelete: () -> Unit) {
     }
 }
 
-/** One row of the table of a workout: the name of the exercise, then its sets in order, wrapping when they do not fit. */
-@OptIn(ExperimentalLayoutApi::class)
+/** One row of the table of a workout: the name of the exercise, then its sets in order, sharing the rest of the width equally. */
 @Composable
 private fun ExerciseSets(exerciseName: String, sets: List<CompletedSet>) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         AppText(text = exerciseName, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.width(96.dp))
-        FlowRow(
-            modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            sets.forEach { set -> SetCard(set) }
+        Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            sets.forEach { set -> SetCard(set, modifier = Modifier.weight(1f)) }
         }
     }
 }
 
 @Composable
-private fun SetCard(set: CompletedSet) {
+private fun SetCard(set: CompletedSet, modifier: Modifier) {
     val colors = AppTheme.current.colors
     val shape = RoundedCornerShape(8.dp)
     Column(
-        modifier = Modifier
-            .widthIn(min = 64.dp)
+        modifier = modifier
             .background(colors.background, shape)
             .border(1.dp, colors.border, shape)
             .padding(horizontal = 8.dp, vertical = 6.dp),

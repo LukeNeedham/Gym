@@ -22,7 +22,7 @@ import com.lukeneedham.gym.ui.format.formatWeight
 import com.lukeneedham.gym.ui.theme.AppTheme
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * A line through the points, one for each workout and evenly spaced: the highest and the lowest value on the left, the first and

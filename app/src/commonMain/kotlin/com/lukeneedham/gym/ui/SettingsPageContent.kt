@@ -8,7 +8,7 @@ import com.lukeneedham.gym.ui.components.PageContainer
 import com.lukeneedham.gym.ui.components.PageHeader
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** All of the page's UI. `internal`: the screenshots of the app use it too. */
 @Composable

@@ -8,7 +8,7 @@ import com.lukeneedham.gym.generated.resources.day_exercise_count
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.toColor
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** A day of the plan: a card with its colour on the left, its name and how many exercises it has. */
 @Composable

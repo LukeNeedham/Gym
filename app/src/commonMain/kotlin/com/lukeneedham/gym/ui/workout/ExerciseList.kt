@@ -28,7 +28,7 @@ import com.lukeneedham.gym.ui.components.AppIcons
 import com.lukeneedham.gym.ui.components.AppText
 import com.lukeneedham.gym.ui.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * Every exercise of the day, with a tick when it is done, an icon for the one in progress and another for those not started.

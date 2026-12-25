@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.lukeneedham.gym.domain.DayColor
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** Draws its [content] in the colours of the [workout] (see [WorkoutColors]), or in the app's own when there is none. */
 @Composable

@@ -25,7 +25,7 @@ import com.lukeneedham.common.debug.scale
 import com.lukeneedham.common.ui.LocalAnimationSpeed
 import com.lukeneedham.gym.ui.components.AppText
 import com.lukeneedham.gym.ui.theme.AppTheme
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 private const val slideMillis = 400
 

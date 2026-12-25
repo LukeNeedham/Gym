@@ -22,7 +22,7 @@ import com.lukeneedham.gym.generated.resources.day_color_names
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.toColor
 import org.jetbrains.compose.resources.stringArrayResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /** One swatch for each colour a day can have: the selected one has a ring. */
 @OptIn(ExperimentalLayoutApi::class)

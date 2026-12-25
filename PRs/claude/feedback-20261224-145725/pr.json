@@ -6,5 +6,6 @@
     "Open History and select a date with a completed workout.",
     "Check that each exercise name column is the same width and the set cards fill the rest of the row up to the edge of the workout card.",
     "Check that the cards in a row are all the same width, and that a row with fewer sets has wider cards than a row with more sets."
-  ]
+  ],
+  "automerge": true
 }

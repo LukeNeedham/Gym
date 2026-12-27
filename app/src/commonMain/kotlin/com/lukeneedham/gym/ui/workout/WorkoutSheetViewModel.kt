@@ -365,5 +365,6 @@ class WorkoutSheetViewModel(
         color = color,
         date = date,
         sets = sets,
+        completedTime = dateProvider.now(),
     )
 }

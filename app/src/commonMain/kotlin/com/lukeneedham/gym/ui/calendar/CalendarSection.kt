@@ -36,15 +36,15 @@ import com.lukeneedham.gym.generated.resources.calendar_set_weight
 import com.lukeneedham.gym.generated.resources.calendar_title
 import com.lukeneedham.gym.generated.resources.month_names
 import com.lukeneedham.gym.generated.resources.weekday_letters
-import com.lukeneedham.gym.ui.components.AppButton
-import com.lukeneedham.gym.ui.components.AppButtonStyle
 import com.lukeneedham.gym.ui.components.AppIconButton
 import com.lukeneedham.gym.ui.components.AppIcons
 import com.lukeneedham.gym.ui.components.AppText
+import com.lukeneedham.gym.ui.format.formatHourMinute
 import com.lukeneedham.gym.ui.format.formatWeight
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.toColor
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -179,17 +179,22 @@ private fun WorkoutDetails(workout: CompletedWorkout, onDelete: () -> Unit) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        AppText(text = workout.dayName, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AppText(text = workout.dayName, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            if (workout.completedTime != null) {
+                AppText(text = workout.completedTime.formatHourMinute(), fontSize = 13.sp, color = colors.text.secondary)
+            }
+            AppIconButton(
+                icon = AppIcons.delete,
+                contentDescription = stringResource(Res.string.calendar_delete_workout),
+                onClick = onDelete,
+                tint = AppTheme.current.colors.text.secondary,
+            )
+        }
         // A row for each exercise, in the order they were done, with a card for each of its sets
         workout.sets.groupBy { it.exerciseName }.forEach { (exerciseName, sets) ->
             ExerciseSets(exerciseName = exerciseName, sets = sets)
         }
-        AppButton(
-            text = stringResource(Res.string.calendar_delete_workout),
-            onClick = onDelete,
-            modifier = Modifier.fillMaxWidth(),
-            style = AppButtonStyle.Danger,
-        )
     }
 }
 
@@ -259,6 +264,7 @@ private object PreviewStates {
             dayName = dayName,
             color = color,
             date = date,
+            completedTime = LocalTime(18, 45),
             sets = setsPerExercise.flatMap { (exercise, count) ->
                 (1..count).map { number -> CompletedSet(exercise, number, reps = 12 - number, weight = 20.0 + 2.5 * number) }
             },
@@ -286,6 +292,7 @@ private fun Preview() {
         dayName = "Push",
         color = DayColor.Red,
         date = LocalDate(2026, 12, 16),
+        completedTime = LocalTime(9, 5),
         sets = listOf(
             CompletedSet("Bench press", 1, 8, 60.0),
             CompletedSet("Bench press", 2, 8, 60.0),

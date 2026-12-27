@@ -12,4 +12,11 @@ object GymMigrations {
             db.execSQL("CREATE TABLE IF NOT EXISTS `active_workout` (`id` INTEGER NOT NULL, `json` TEXT NOT NULL, PRIMARY KEY(`id`))")
         }
     }
+
+    /** Version 3 adds the time a workout was finished. */
+    val from2To3: Migration = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `workout` ADD COLUMN `completedTime` TEXT")
+        }
+    }
 }

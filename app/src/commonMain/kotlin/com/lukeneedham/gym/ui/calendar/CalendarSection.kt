@@ -14,6 +14,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -162,8 +166,20 @@ private fun SelectedDay(state: CalendarState, monthNames: List<String>, onDelete
     if (state.selectedWorkouts.isEmpty()) {
         AppText(text = stringResource(Res.string.calendar_no_workouts), fontSize = 16.sp)
     }
+    // The workout that is asked about, kept by its id so that the question closes when the workout is gone
+    var askedAbout by remember { mutableStateOf<Long?>(null) }
     state.selectedWorkouts.forEach { workout ->
-        WorkoutDetails(workout = workout, onDelete = { onDeleteWorkout(workout.id) })
+        WorkoutDetails(workout = workout, onDelete = { askedAbout = workout.id })
+        if (askedAbout == workout.id) {
+            DeleteWorkoutDialog(
+                workoutName = workout.dayName,
+                onCancel = { askedAbout = null },
+                onConfirm = {
+                    askedAbout = null
+                    onDeleteWorkout(workout.id)
+                },
+            )
+        }
     }
 }
 

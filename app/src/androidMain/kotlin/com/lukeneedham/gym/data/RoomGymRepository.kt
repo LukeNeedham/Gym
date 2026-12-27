@@ -67,6 +67,7 @@ class RoomGymRepository(database: GymDatabase) : GymRepository {
 
     override suspend fun saveWorkout(workout: CompletedWorkout) {
         val entity = WorkoutEntity(dayName = workout.dayName, color = workout.color.name, date = workout.date.toString(),
+            startedTime = workout.startedTime?.toString(),
             completedTime = workout.completedTime?.toString(),
         )
         val sets = workout.sets.map { set ->
@@ -95,6 +96,7 @@ class RoomGymRepository(database: GymDatabase) : GymRepository {
                     color = parseColor(workout.color),
                     date = LocalDate.parse(workout.date),
                     sets = setsByWorkout[workout.id].orEmpty().map { it.toDomain() },
+                    startedTime = workout.startedTime?.let { runCatching { LocalTime.parse(it) }.getOrNull() },
                     completedTime = workout.completedTime?.let { runCatching { LocalTime.parse(it) }.getOrNull() },
                 )
             }

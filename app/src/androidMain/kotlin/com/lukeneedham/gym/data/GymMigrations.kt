@@ -13,9 +13,10 @@ object GymMigrations {
         }
     }
 
-    /** Version 3 adds the time a workout was finished. */
+    /** Version 3 adds the times a workout was started and finished. */
     val from2To3: Migration = object : Migration(2, 3) {
         override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `workout` ADD COLUMN `startedTime` TEXT")
             db.execSQL("ALTER TABLE `workout` ADD COLUMN `completedTime` TEXT")
         }
     }

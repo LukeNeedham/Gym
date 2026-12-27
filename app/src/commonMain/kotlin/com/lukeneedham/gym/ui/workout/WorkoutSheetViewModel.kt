@@ -100,6 +100,7 @@ class WorkoutSheetViewModel(
                 dayName = loaded.name,
                 color = loaded.color,
                 date = dateProvider.today(),
+                startedTime = dateProvider.now(),
                 exerciseIndex = 0,
                 setNumber = 1,
                 sets = emptyList(),
@@ -365,5 +366,7 @@ class WorkoutSheetViewModel(
         color = color,
         date = date,
         sets = sets,
+        startedTime = startedTime,
+        completedTime = dateProvider.now(),
     )
 }

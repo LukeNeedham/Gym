@@ -94,6 +94,8 @@
     <string name="calendar_next_month">Next</string>
     <string name="calendar_no_workouts">No workout on this day.</string>
     <string name="calendar_delete_workout">Delete this workout</string>
+    <string name="calendar_delete_title">Delete this workout?</string>
+    <string name="calendar_delete_text">%1$s and its sets will be deleted. This cannot be undone.</string>
     <string name="calendar_selected_date">%1$d %2$s %3$d</string>
     <string-array name="month_names">
         <item>January</item>

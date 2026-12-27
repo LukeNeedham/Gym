@@ -1,6 +1,7 @@
 package com.lukeneedham.gym.domain
 
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import kotlinx.serialization.Serializable
 
 /**
@@ -25,4 +26,6 @@ data class WorkoutProgress(
      * ones before [exerciseIndex]. A workout saved before it existed has none, and the exercises before [exerciseIndex] count as done.
      */
     val completedExerciseIds: List<Long> = emptyList(),
+    /** The time of day the workout was started. A workout saved before it was kept has none. */
+    val startedTime: LocalTime? = null,
 )

@@ -14,6 +14,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -36,15 +40,15 @@ import com.lukeneedham.gym.generated.resources.calendar_set_weight
 import com.lukeneedham.gym.generated.resources.calendar_title
 import com.lukeneedham.gym.generated.resources.month_names
 import com.lukeneedham.gym.generated.resources.weekday_letters
-import com.lukeneedham.gym.ui.components.AppButton
-import com.lukeneedham.gym.ui.components.AppButtonStyle
 import com.lukeneedham.gym.ui.components.AppIconButton
 import com.lukeneedham.gym.ui.components.AppIcons
 import com.lukeneedham.gym.ui.components.AppText
+import com.lukeneedham.gym.ui.format.formatHourMinute
 import com.lukeneedham.gym.ui.format.formatWeight
 import com.lukeneedham.gym.ui.theme.AppTheme
 import com.lukeneedham.gym.ui.theme.toColor
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -162,8 +166,20 @@ private fun SelectedDay(state: CalendarState, monthNames: List<String>, onDelete
     if (state.selectedWorkouts.isEmpty()) {
         AppText(text = stringResource(Res.string.calendar_no_workouts), fontSize = 16.sp)
     }
+    // The workout that is asked about, kept by its id so that the question closes when the workout is gone
+    var askedAbout by remember { mutableStateOf<Long?>(null) }
     state.selectedWorkouts.forEach { workout ->
-        WorkoutDetails(workout = workout, onDelete = { onDeleteWorkout(workout.id) })
+        WorkoutDetails(workout = workout, onDelete = { askedAbout = workout.id })
+        if (askedAbout == workout.id) {
+            DeleteWorkoutDialog(
+                workoutName = workout.dayName,
+                onCancel = { askedAbout = null },
+                onConfirm = {
+                    askedAbout = null
+                    onDeleteWorkout(workout.id)
+                },
+            )
+        }
     }
 }
 
@@ -179,18 +195,31 @@ private fun WorkoutDetails(workout: CompletedWorkout, onDelete: () -> Unit) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        AppText(text = workout.dayName, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AppText(text = workout.dayName, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            val times = workout.timesText()
+            if (times != null) {
+                AppText(text = times, fontSize = 13.sp, color = colors.text.secondary)
+            }
+            AppIconButton(
+                icon = AppIcons.delete,
+                contentDescription = stringResource(Res.string.calendar_delete_workout),
+                onClick = onDelete,
+                tint = AppTheme.current.colors.text.secondary,
+            )
+        }
         // A row for each exercise, in the order they were done, with a card for each of its sets
         workout.sets.groupBy { it.exerciseName }.forEach { (exerciseName, sets) ->
             ExerciseSets(exerciseName = exerciseName, sets = sets)
         }
-        AppButton(
-            text = stringResource(Res.string.calendar_delete_workout),
-            onClick = onDelete,
-            modifier = Modifier.fillMaxWidth(),
-            style = AppButtonStyle.Danger,
-        )
     }
+}
+
+/** The start and end time as `18:05 - 18:45`, the end alone when the start was not kept, or null for a workout with neither. */
+private fun CompletedWorkout.timesText(): String? {
+    val end = completedTime?.formatHourMinute() ?: return null
+    val start = startedTime?.formatHourMinute() ?: return end
+    return "$start - $end"
 }
 
 /** One row of the table of a workout: the name of the exercise, then its sets in order, sharing the rest of the width equally. */
@@ -259,6 +288,8 @@ private object PreviewStates {
             dayName = dayName,
             color = color,
             date = date,
+            startedTime = LocalTime(17, 40),
+            completedTime = LocalTime(18, 45),
             sets = setsPerExercise.flatMap { (exercise, count) ->
                 (1..count).map { number -> CompletedSet(exercise, number, reps = 12 - number, weight = 20.0 + 2.5 * number) }
             },
@@ -286,6 +317,8 @@ private fun Preview() {
         dayName = "Push",
         color = DayColor.Red,
         date = LocalDate(2026, 12, 16),
+        startedTime = LocalTime(8, 20),
+        completedTime = LocalTime(9, 5),
         sets = listOf(
             CompletedSet("Bench press", 1, 8, 60.0),
             CompletedSet("Bench press", 2, 8, 60.0),

@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 
 class RoomGymRepository(database: GymDatabase) : GymRepository {
 
@@ -65,7 +66,10 @@ class RoomGymRepository(database: GymDatabase) : GymRepository {
     override suspend fun lastWeight(exerciseName: String): Double? = dao.lastWeight(exerciseName)
 
     override suspend fun saveWorkout(workout: CompletedWorkout) {
-        val entity = WorkoutEntity(dayName = workout.dayName, color = workout.color.name, date = workout.date.toString())
+        val entity = WorkoutEntity(dayName = workout.dayName, color = workout.color.name, date = workout.date.toString(),
+            startedTime = workout.startedTime?.toString(),
+            completedTime = workout.completedTime?.toString(),
+        )
         val sets = workout.sets.map { set ->
             WorkoutSetEntity(
                 workoutId = 0,
@@ -92,6 +96,8 @@ class RoomGymRepository(database: GymDatabase) : GymRepository {
                     color = parseColor(workout.color),
                     date = LocalDate.parse(workout.date),
                     sets = setsByWorkout[workout.id].orEmpty().map { it.toDomain() },
+                    startedTime = workout.startedTime?.let { runCatching { LocalTime.parse(it) }.getOrNull() },
+                    completedTime = workout.completedTime?.let { runCatching { LocalTime.parse(it) }.getOrNull() },
                 )
             }
         }

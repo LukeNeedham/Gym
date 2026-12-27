@@ -181,8 +181,9 @@ private fun WorkoutDetails(workout: CompletedWorkout, onDelete: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AppText(text = workout.dayName, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            if (workout.completedTime != null) {
-                AppText(text = workout.completedTime.formatHourMinute(), fontSize = 13.sp, color = colors.text.secondary)
+            val times = workout.timesText()
+            if (times != null) {
+                AppText(text = times, fontSize = 13.sp, color = colors.text.secondary)
             }
             AppIconButton(
                 icon = AppIcons.delete,
@@ -196,6 +197,13 @@ private fun WorkoutDetails(workout: CompletedWorkout, onDelete: () -> Unit) {
             ExerciseSets(exerciseName = exerciseName, sets = sets)
         }
     }
+}
+
+/** The start and end time as `18:05 - 18:45`, the end alone when the start was not kept, or null for a workout with neither. */
+private fun CompletedWorkout.timesText(): String? {
+    val end = completedTime?.formatHourMinute() ?: return null
+    val start = startedTime?.formatHourMinute() ?: return end
+    return "$start - $end"
 }
 
 /** One row of the table of a workout: the name of the exercise, then its sets in order, sharing the rest of the width equally. */
@@ -264,6 +272,7 @@ private object PreviewStates {
             dayName = dayName,
             color = color,
             date = date,
+            startedTime = LocalTime(17, 40),
             completedTime = LocalTime(18, 45),
             sets = setsPerExercise.flatMap { (exercise, count) ->
                 (1..count).map { number -> CompletedSet(exercise, number, reps = 12 - number, weight = 20.0 + 2.5 * number) }
@@ -292,6 +301,7 @@ private fun Preview() {
         dayName = "Push",
         color = DayColor.Red,
         date = LocalDate(2026, 12, 16),
+        startedTime = LocalTime(8, 20),
         completedTime = LocalTime(9, 5),
         sets = listOf(
             CompletedSet("Bench press", 1, 8, 60.0),

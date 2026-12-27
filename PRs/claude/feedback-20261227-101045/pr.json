@@ -1,9 +1,9 @@
 {
   "type": "llm",
   "session": "https://claude.ai/code/session_011Hqj25h7itDUTwAVygtyda",
-  "description": "Feedback fix for a finished workout in the history section:\n\n- The time the workout was finished shows in the title row, right-aligned in smaller text.\n- Next to it is a delete icon button; the full-width \"Delete this workout\" button below the table is gone.\n- The start and end time are now stored with each finished workout (database version 3), so the duration can be worked out. Workouts finished before this update have no time, so they show only the delete icon.",
+  "description": "Feedback fix for a finished workout in the history section:\n\n- The time the workout was done shows in the title row, right-aligned in smaller text, as the start time, a hyphen and the end time (for example 17:40 - 18:45).\n- Next to it is a delete icon button; the full-width \"Delete this workout\" button below the table is gone.\n- The start and end time are now stored with each finished workout (database version 3), so the duration can be worked out. Workouts finished before this update have no time, so they show only the delete icon.",
   "testing": [
-    "Finish a workout, open the history section and tap today's date: the title row shows the workout name on the left and the time it was finished on the right, in smaller text.",
+    "Finish a workout, open the history section and tap today's date: the title row shows the workout name on the left and, on the right in smaller text, the start time, a hyphen and the end time.",
     "Check that a delete icon is to the right of the time and that there is no full-width delete button below the table.",
     "Tap the delete icon: the workout is removed from that date.",
     "Tap a date with a workout finished before this update: the title row shows only the name and the delete icon."
